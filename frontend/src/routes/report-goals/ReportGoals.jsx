@@ -7,6 +7,7 @@ import HelpButton from "../../components/help-button/HelpButton.jsx";
 import Toast from "../../components/toast/ToastStorage.js";
 import useTourGuide from "../../hooks/useTourGuide.js";
 import GoalsService from "../../service/GoalsService.js";
+import formatDate from "../../lib/format/date.js";
 
 const reportService = {
   list: (filters) => GoalsService.listReport(filters),
