@@ -5,7 +5,12 @@ import { Nav } from "../nav/Nav.jsx";
 import sgdcLogo from "../../assets/sgdc-logo.png";
 import { BoxIcon } from "./icon/BoxIcon.jsx";
 import { PeopleIcon } from "./icon/PeopleIcon.jsx";
-import { authStore } from "../../store/Auth.store.js";
+import { authStore, useAuth } from "../../store/Auth.store.js";
+import { usePermissions } from "../../hooks/usePermissions.js";
+import {
+  filterVisibleMenuItems,
+  getMenuItemPath,
+} from "../../lib/authorization/menu-access.js";
 import { GraphIcon } from "./icon/GraphIcon.jsx";
 import { FilePlotIcon } from "./icon/FilePlotIcon.jsx";
 import { HouseIcon } from "./icon/HouseIcon.jsx";
@@ -29,6 +34,10 @@ const MENU_ICON = {
 /** @type {import("react").FC<LayoutProps>} */
 export const Layout = () => {
   const [menuItems] = useState(() => authStore.menu);
+  const user = useAuth();
+  const { permissions } = usePermissions();
+
+  const visibleMenuItems = filterVisibleMenuItems(menuItems, permissions);
 
   return (
     <>
@@ -39,7 +48,7 @@ export const Layout = () => {
           </div>
 
           <Nav>
-            {menuItems?.map((menuItem) => {
+            {visibleMenuItems?.map((menuItem) => {
               const Icon = MENU_ICON[menuItem.icon];
 
               return (
@@ -48,13 +57,13 @@ export const Layout = () => {
                   id={menuItem.id}
                   key={menuItem.id}
                   icon={Icon ? <Icon /> : undefined}
-                  to={menuItem.path}
+                  to={getMenuItemPath(menuItem, permissions, user?.id)}
                 >
                   {menuItem.subItems?.map((subItem) => {
                     return (
                       <NavLink
                         key={`${menuItem.id}-${subItem.id}`}
-                        to={subItem.path}
+                        to={getMenuItemPath(subItem, permissions, user?.id)}
                       >
                         {subItem.title}
                       </NavLink>
