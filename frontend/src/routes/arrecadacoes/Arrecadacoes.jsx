@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 import { useEffect, useMemo, useRef, useState } from "react";
-=======
-import { useEffect, useMemo, useState } from "react";
->>>>>>> cb686850c08b9916677861a6d939dea41794ec4e
 import { Link, useNavigate } from "react-router";
 import { SearchIcon } from "../../components/icons/SearchIcon";
 import { authStore } from "../../store/Auth.store";

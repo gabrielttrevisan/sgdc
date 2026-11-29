@@ -4,14 +4,7 @@ import * as v from "valibot";
 const DEFAULT_EXPIRES_IN = "43200000";
 
 const EnvironmentSchema = v.object({
-<<<<<<< HEAD
   PORT: v.pipe(v.optional(v.string(), "3004"), v.toNumber()),
-=======
-  PORT: v.pipe(
-    v.optional(v.string(), "3004"),
-    v.toNumber()
-  ),
->>>>>>> cb686850c08b9916677861a6d939dea41794ec4e
 
   FRONTEND_URL: v.pipe(
     v.string(),

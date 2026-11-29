@@ -105,9 +105,6 @@ createRoot(document.getElementById("root")).render(
                 }
               />
 
-<<<<<<< HEAD
-              <Route path="/arrecadacoes" element={<Arrecadacoes />} />
-=======
               <Route
                 path="/arrecadacoes"
                 element={
@@ -116,7 +113,6 @@ createRoot(document.getElementById("root")).render(
                   </RequirePermission>
                 }
               />
->>>>>>> cb686850c08b9916677861a6d939dea41794ec4e
               <Route
                 path="/doacoes/cadastrar/:beneficiaryId"
                 element={
@@ -127,28 +123,11 @@ createRoot(document.getElementById("root")).render(
               />
               <Route
                 path="/doacoes/:id/visualizar"
-<<<<<<< HEAD
-                element={<DonationDetails />}
-              />
-              <Route path="/doacoes" element={<Donations />} />
-              <Route
-                path="/relatorios/doacoes"
-                element={<DonationsReport />}
-              />
-              <Route
-                path="/relatorios/arrecadacoes"
-                element={<ArrecadacoesReport />}
-              />
-              <Route
-                path="/produtos-em-estoque/selecionar"
-                element={<SelectInStockProducts />}
-=======
                 element={
                   <RequirePermission resource="donation" action="view">
                     <DonationDetails />
                   </RequirePermission>
                 }
->>>>>>> cb686850c08b9916677861a6d939dea41794ec4e
               />
               <Route
                 path="/doacoes"

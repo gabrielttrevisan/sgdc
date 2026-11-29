@@ -1,0 +1,17 @@
+name: Conflict marker check
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  conflict-marker-check:
+    name: Check for unresolved merge conflicts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Scan tracked files
+        run: node scripts/check-conflict-markers.mjs

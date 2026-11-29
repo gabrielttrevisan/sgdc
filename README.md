@@ -29,6 +29,16 @@ npm i
 npm run start
 ```
 
+#### Proteção contra conflitos Git não resolvidos
+
+Para impedir commits com marcadores de conflito, configure o hook local uma vez:
+
+```
+git config core.hooksPath .githooks
+```
+
+O GitHub Actions também verifica os arquivos em cada push e pull request. Para impedir que um pull request com essa verificação falhando seja integrado, configure a proteção da branch `main` no GitHub para exigir o status `Conflict marker check / Check for unresolved merge conflicts`.
+
 #### Exemplo Variáveis de Ambiente
 
 ```
@@ -59,9 +69,6 @@ Antes de executar os arquivos SQLs, deve-se criar um banco de dados com o nome c
 10. Rode `sala.sql`
 11. Rode `volunteers.sql`
 12. Rode `allocations.sql`
-<<<<<<< HEAD
 13. Rode `in_stock_products.sql`
 14. Rode `collections.sql`
 15. Rode `in_stock_products_discard.sql`
-=======
->>>>>>> cb686850c08b9916677861a6d939dea41794ec4e
