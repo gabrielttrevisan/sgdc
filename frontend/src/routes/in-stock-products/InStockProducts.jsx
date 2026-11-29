@@ -28,6 +28,7 @@ export const InStockProducts = WithAuthGuard(function InStockProductsPage() {
   return (
     <DataGrid
       columns={columns}
+      resource="product"
       paginatableService={InStockProductsService}
       singularName="produto em estoque"
       pluralName="produtos em estoque"

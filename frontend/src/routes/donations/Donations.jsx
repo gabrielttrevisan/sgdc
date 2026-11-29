@@ -38,6 +38,7 @@ export const Donations = WithAuthGuard(function Donations() {
     <DataGrid
       ref={dataGridRef}
       columns={columns}
+      resource="donation"
       paginatableService={DonationsService}
       singularName="doação"
       pluralName="doações"

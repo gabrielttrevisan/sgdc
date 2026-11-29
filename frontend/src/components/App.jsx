@@ -8,6 +8,7 @@ import "./App.css";
 
 import { authStore } from "../store/Auth.store";
 import { WithAuthGuard } from "./auth/WithAuthGuard.hoc";
+import { Can } from "./auth/Can.jsx";
 import ArrecadacaoModal from "./ArrecadacaoModal.jsx";
 
 const API_URL = import.meta.env.VITE_API_URL + "donors";
@@ -172,15 +173,17 @@ const App = WithAuthGuard(function App() {
             </div>
 
             <div className="header-actions">
-              <button
-                className="green-btn"
-                onClick={() => {
-                  setEditingId(null);
-                  setIsModalOpen(true);
-                }}
-              >
-                + Cadastrar Doador
-              </button>
+              <Can resource="donor" action="create">
+                <button
+                  className="green-btn"
+                  onClick={() => {
+                    setEditingId(null);
+                    setIsModalOpen(true);
+                  }}
+                >
+                  + Cadastrar Doador
+                </button>
+              </Can>
 
               
             </div>

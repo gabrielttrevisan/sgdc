@@ -67,4 +67,6 @@ export default new AuthService();
  * @prop {string} token
  * @prop {string} user.id
  * @prop {string} user.name
+ * @prop {Record<string, string[]>} permissions
+ * @prop {unknown[]} menu
  */

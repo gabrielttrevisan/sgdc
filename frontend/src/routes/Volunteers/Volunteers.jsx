@@ -12,6 +12,7 @@ import { AddLargeIcon } from "../../components/icons/AddLargeIcon";
 import { VisuallyHidden } from "../../components/accessibility/visually-hidden/VisuallyHidden";
 import Toast from "../../components/toast/ToastStorage";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 import VolunteerService from "../../service/VolunteerService";
 import AllocationsService from "../../service/AllocationsService";
 
@@ -73,6 +74,7 @@ export const Volunteers = WithAuthGuard(() => {
       <DataGrid
         ref={dataGridRef}
         columns={columns}
+        resource="volunteer"
         paginatableService={VolunteerService}
         singularName="voluntário"
         pluralName="voluntários"
@@ -108,6 +110,7 @@ export const Volunteers = WithAuthGuard(() => {
           },
           {
             type: "donate",
+            permission: { resource: "volunteer", action: "create" },
             content: (
               <>
                 <DonateIcon />
@@ -161,15 +164,17 @@ export const Volunteers = WithAuthGuard(() => {
           },
         ]}
       >
-        <button
-          type="button"
-          onClick={() => navigate("/voluntarios/cadastrar")}
-          className="button-block --solid --btn-safe"
-        >
-          <AddLargeIcon />
+        <Can resource="volunteer" action="create">
+          <button
+            type="button"
+            onClick={() => navigate("/voluntarios/cadastrar")}
+            className="button-block --solid --btn-safe"
+          >
+            <AddLargeIcon />
 
-          <span>Cadastrar Voluntário</span>
-        </button>
+            <span>Cadastrar Voluntário</span>
+          </button>
+        </Can>
       </DataGrid>
     </>
   );

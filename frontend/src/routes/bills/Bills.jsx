@@ -2,6 +2,7 @@ import { DataGrid } from "../../components/data-grid/DataGrid";
 import { ShowIcon } from "../../components/icons/ShowIcon";
 import { VisuallyHidden } from "../../components/accessibility/visually-hidden/VisuallyHidden";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 import BillsService from "../../service/BillsService";
 import { AddLargeIcon } from "../../components/icons/AddLargeIcon.jsx";
 import { useNavigate } from "react-router";
@@ -84,6 +85,7 @@ export const Bills = WithAuthGuard(function Bills() {
     <>
       <DataGrid
         columns={columns}
+        resource="bill"
         paginatableService={BillsService}
         singularName="conta a pagar"
         pluralName="contas a pagar"
@@ -145,15 +147,17 @@ export const Bills = WithAuthGuard(function Bills() {
           },
         ]}
       >
-        <button
-          type="button"
-          onClick={() => navigate("/contas-a-pagar/lancar")}
-          className="button-block --solid --btn-safe"
-        >
-          <AddLargeIcon />
+        <Can resource="bill" action="create">
+          <button
+            type="button"
+            onClick={() => navigate("/contas-a-pagar/lancar")}
+            className="button-block --solid --btn-safe"
+          >
+            <AddLargeIcon />
 
-          <span>Lançar Conta a Pagar</span>
-        </button>
+            <span>Lançar Conta a Pagar</span>
+          </button>
+        </Can>
       </DataGrid>
 
       <SensitiveModal

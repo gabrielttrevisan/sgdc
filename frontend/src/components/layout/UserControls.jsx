@@ -3,22 +3,32 @@ import { authStore, useAuth } from "../../store/Auth.store.js";
 
 import "./UserControls.css";
 import formatName from "../../lib/format/name.js";
+import { usePermissions } from "../../hooks/usePermissions.js";
 
 export function UserControls() {
   const user = useAuth();
   const navigate = useNavigate();
+  const { hasPermission } = usePermissions();
 
   if (!user) return null;
 
   const abbr = getUserAbbr(user.name);
   const name = formatName(user.name);
+  const canEditProfile = hasPermission("user", "edit");
+  const canOpenProfile = canEditProfile || hasPermission("user", "view");
 
   const handleSignOut = () => {
     authStore.signOut();
   };
 
   const handleSettings = () => {
-    navigate("/usuarios/" + user.id);
+    if (!canOpenProfile) return;
+
+    navigate(
+      canEditProfile
+        ? `/usuarios/${user.id}`
+        : `/usuarios/${user.id}/visualizar`,
+    );
   };
 
   return (
@@ -29,6 +39,7 @@ export function UserControls() {
         <p className="nav-user-info__name">{name}</p>
 
         <div className="nav-user-info__actions">
+          {canOpenProfile && (
           <button
             className="nav-user-info__action-settings"
             onClick={handleSettings}
@@ -44,6 +55,7 @@ export function UserControls() {
             </svg>
             Você
           </button>
+          )}
 
           <button
             className="nav-user-info__action-sign-out"

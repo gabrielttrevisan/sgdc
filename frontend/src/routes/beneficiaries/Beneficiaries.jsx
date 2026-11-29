@@ -12,6 +12,7 @@ import { AddLargeIcon } from "../../components/icons/AddLargeIcon";
 import { VisuallyHidden } from "../../components/accessibility/visually-hidden/VisuallyHidden";
 import Toast from "../../components/toast/ToastStorage";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 import BeneficiariesService from "../../service/BeneficiariesService";
 import { AtoZIconDesc } from "../../components/icons/AtoZIconDesc";
 
@@ -92,6 +93,7 @@ export const Beneficiaries = WithAuthGuard(() => {
       <DataGrid
         ref={dataGridRef}
         columns={columns}
+        resource="beneficiary"
         paginatableService={BeneficiariesService}
         singularName="beneficiário"
         pluralName="beneficiários"
@@ -162,15 +164,17 @@ export const Beneficiaries = WithAuthGuard(() => {
           },
         ]}
       >
-        <button
-          type="button"
-          onClick={() => navigate("/beneficiarios/cadastrar")}
-          className="button-block --solid --btn-safe"
-        >
-          <AddLargeIcon />
+        <Can resource="beneficiary" action="create">
+          <button
+            type="button"
+            onClick={() => navigate("/beneficiarios/cadastrar")}
+            className="button-block --solid --btn-safe"
+          >
+            <AddLargeIcon />
 
-          <span>Cadastrar Beneficiário</span>
-        </button>
+            <span>Cadastrar Beneficiário</span>
+          </button>
+        </Can>
       </DataGrid>
     </>
   );

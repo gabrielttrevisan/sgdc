@@ -12,6 +12,7 @@ import Toast from "../../components/toast/ToastStorage";
 import { AtoZIconDesc } from "../../components/icons/AtoZIconDesc";
 import FamiliesService from "../../service/FamiliesService";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 import { useNavigate } from "react-router";
 
 import "./Families.css";
@@ -88,6 +89,7 @@ export const Families = WithAuthGuard(() => {
       <DataGrid
         ref={dataGridRef}
         columns={columns}
+        resource="family"
         paginatableService={FamiliesService}
         singularName="família"
         pluralName="famílias"
@@ -178,15 +180,17 @@ export const Families = WithAuthGuard(() => {
           },
         ]}
       >
-        <button
-          type="button"
-          onClick={() => navigate("/familias/cadastrar")}
-          className="button-block --solid --btn-safe"
-        >
-          <AddLargeIcon />
+        <Can resource="family" action="create">
+          <button
+            type="button"
+            onClick={() => navigate("/familias/cadastrar")}
+            className="button-block --solid --btn-safe"
+          >
+            <AddLargeIcon />
 
-          <span>Cadastrar Família</span>
-        </button>
+            <span>Cadastrar Família</span>
+          </button>
+        </Can>
       </DataGrid>
     </>
   );

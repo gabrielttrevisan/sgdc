@@ -14,6 +14,7 @@ import MeasuringUnitsService from "../../service/MeasuringTypesService";
 import { MeasuringUnitFormModal } from "./components/measuring-unit-form-modal/MeasuringUnitFormModal";
 import { useNavigate } from "react-router";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 
 import "./MeasuringUnits.css";
 
@@ -107,6 +108,7 @@ export const MeasuringUnits = WithAuthGuard(() => {
       <DataGrid
         ref={dataGridRef}
         columns={columns}
+        resource="measuring_unit"
         paginatableService={MeasuringUnitsService}
         singularName="unidade de medida"
         pluralName="unidades de medida"
@@ -165,15 +167,17 @@ export const MeasuringUnits = WithAuthGuard(() => {
           },
         ]}
       >
-        <button
-          type="button"
-          onClick={() => navigate("/unidades-de-medida/cadastrar")}
-          className="button-block --solid --btn-safe"
-        >
-          <AddLargeIcon />
+        <Can resource="measuring_unit" action="create">
+          <button
+            type="button"
+            onClick={() => navigate("/unidades-de-medida/cadastrar")}
+            className="button-block --solid --btn-safe"
+          >
+            <AddLargeIcon />
 
-          <span>Cadastrar Unidade de Medida</span>
-        </button>
+            <span>Cadastrar Unidade de Medida</span>
+          </button>
+        </Can>
       </DataGrid>
     </>
   );
