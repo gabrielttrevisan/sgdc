@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router";
 import { DataGrid } from "../../components/data-grid/DataGrid";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 import { ShowIcon } from "../../components/icons/ShowIcon";
 import { EditIcon } from "../../components/icons/EditIcon";
 import { LargeCloseIcon } from "../../components/icons/LargeCloseIcon";
@@ -64,6 +65,7 @@ export const Attendances = WithAuthGuard(function Attendances() {
   return (
     <DataGrid
       columns={columns}
+      resource="attendance"
       paginatableService={AttendanceService}
       singularName="atendimento"
       pluralName="atendimentos"
@@ -113,14 +115,16 @@ export const Attendances = WithAuthGuard(function Attendances() {
         },
       ]}
     >
-      <button
-        type="button"
-        onClick={() => navigate("/familias")}
-        className="button-block --solid --btn-safe"
-      >
-        <AddLargeIcon />
-        <span>Registrar atendimento</span>
-      </button>
+      <Can resource="attendance" action="edit">
+        <button
+          type="button"
+          onClick={() => navigate("/familias")}
+          className="button-block --solid --btn-safe"
+        >
+          <AddLargeIcon />
+          <span>Registrar atendimento</span>
+        </button>
+      </Can>
     </DataGrid>
   );
 });

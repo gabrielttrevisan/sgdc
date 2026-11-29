@@ -6,6 +6,7 @@ import { AuthChangeEvent } from "./auth/AuthChangeEvent.js";
  * @prop {number} id
  * @prop {string} name
  * @prop {number} roleId
+ * @prop {Record<string, string[]>} [permissions]
  * @prop {string} token
  */
 
@@ -53,7 +54,8 @@ class AuthStore {
     if (!this.#token) {
       this.#signedIn = true;
       this.#token = token;
-      this.#user = { id: userId, name: userName };
+      this.#user =
+        this.#getUserData(token) ?? { id: userId, name: userName };
       this.#menu = menu;
       localStorage.setItem(AuthStore.#TOKEN_KEY, this.#token);
       localStorage.setItem(AuthStore.#MENU_KEY, JSON.stringify(this.#menu));
@@ -111,6 +113,7 @@ class AuthStore {
 
       return {
         ...decoded.user,
+        permissions: decoded.permissions,
         token: this.#token,
       };
     } catch (error) {

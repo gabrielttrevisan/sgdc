@@ -58,6 +58,11 @@ import { SelectInStockProducts } from "./routes/in-stock-products/SelectInStockP
 import { Donations } from "./routes/donations/Donations.jsx";
 import { DonationsReport } from "./routes/donations/DonationsReport.jsx";
 import { ArrecadacoesReport } from "./routes/arrecadacoes/ArrecadacoesReport.jsx";
+import { ReportDiscards } from "./routes/report-discards/ReportDiscards.jsx";
+import { ReportDiscardsFilterForm } from "./routes/report-discards/ReportDiscardsFilterForm.jsx";
+import { ReportExpiringProducts } from "./routes/report-expiring-products/ReportExpiringProducts.jsx";
+import { ReportExpiringProductsFilterForm } from "./routes/report-expiring-products/ReportExpiringProductsFilterForm.jsx";
+import { ReportGoals } from "./routes/report-goals/ReportGoals.jsx";
 import DonationDetails from "./routes/donations/DonationDetails.jsx";
 import DiscardForm from "./routes/discards/DiscardForm.jsx";
 import { Discards } from "./routes/discards/Discards.jsx";
@@ -66,11 +71,7 @@ import { SelectVolunteers } from "./routes/discards/SelectVolunteers.jsx";
 import { Goals } from "./routes/goals/Goals.jsx";
 import GoalForm from "./routes/goals/GoalForm.jsx";
 import GoalDetails from "./routes/goals/GoalDetails.jsx";
-import { ReportDiscards } from "./routes/report-discards/ReportDiscards.jsx";
-import { ReportDiscardsFilterForm } from "./routes/report-discards/ReportDiscardsFilterForm.jsx";
-import { ReportExpiringProducts } from "./routes/report-expiring-products/ReportExpiringProducts.jsx";
-import { ReportExpiringProductsFilterForm } from "./routes/report-expiring-products/ReportExpiringProductsFilterForm.jsx";
-import { ReportGoals } from "./routes/report-goals/ReportGoals.jsx";
+import { RequirePermission } from "./components/auth/RequirePermission.jsx";
 import { TourGuideProvider } from "./components/tour-guide/TourGuideContext.jsx";
 
 import "./index.css";
@@ -89,17 +90,44 @@ createRoot(document.getElementById("root")).render(
             <Route element={<Layout />}>
               <Route
                 path="/produtos-em-estoque/:id/visualizar"
-                element={<InStockProductDetails />}
+                element={
+                  <RequirePermission resource="product" action="view">
+                    <InStockProductDetails />
+                  </RequirePermission>
+                }
               />
-              <Route path="/produtos-em-estoque" element={<InStockProducts />} />
+              <Route
+                path="/produtos-em-estoque"
+                element={
+                  <RequirePermission resource="product" action="list">
+                    <InStockProducts />
+                  </RequirePermission>
+                }
+              />
 
+<<<<<<< HEAD
               <Route path="/arrecadacoes" element={<Arrecadacoes />} />
+=======
+              <Route
+                path="/arrecadacoes"
+                element={
+                  <RequirePermission resource="product" action="create">
+                    <Arrecadacoes />
+                  </RequirePermission>
+                }
+              />
+>>>>>>> cb686850c08b9916677861a6d939dea41794ec4e
               <Route
                 path="/doacoes/cadastrar/:beneficiaryId"
-                element={<DonationForm />}
+                element={
+                  <RequirePermission resource="donation" action="create">
+                    <DonationForm />
+                  </RequirePermission>
+                }
               />
               <Route
                 path="/doacoes/:id/visualizar"
+<<<<<<< HEAD
                 element={<DonationDetails />}
               />
               <Route path="/doacoes" element={<Donations />} />
@@ -114,153 +142,554 @@ createRoot(document.getElementById("root")).render(
               <Route
                 path="/produtos-em-estoque/selecionar"
                 element={<SelectInStockProducts />}
+=======
+                element={
+                  <RequirePermission resource="donation" action="view">
+                    <DonationDetails />
+                  </RequirePermission>
+                }
+>>>>>>> cb686850c08b9916677861a6d939dea41794ec4e
               />
               <Route
-                path="/produtos-em-estoque/selecionar-descarte"
-                element={<SelectInStockProducts />}
+                path="/doacoes"
+                element={
+                  <RequirePermission resource="donation" action="list">
+                    <Donations />
+                  </RequirePermission>
+                }
               />
-              <Route path="/descartes/cadastrar" element={<DiscardForm />} />
-              <Route path="/descartes" element={<Discards />} />
               <Route
-                path="/descartes/:id/visualizar"
-                element={<DiscardDetails />}
+                path="/relatorios/doacoes"
+                element={
+                  <RequirePermission resource="donation" action="list">
+                    <DonationsReport />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/relatorios/arrecadacoes"
+                element={
+                  <RequirePermission resource="product" action="list">
+                    <ArrecadacoesReport />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/relatorios/descartes"
+                element={
+                  <RequirePermission resource="discard" action="list">
+                    <ReportDiscards />
+                  </RequirePermission>
+                }
               />
               <Route
                 path="/relatorios/descartes/filtro"
-                element={<ReportDiscardsFilterForm />}
-              />
-              <Route path="/relatorios/descartes" element={<ReportDiscards />} />
-              <Route
-                path="/relatorios/produtos-a-vencer/filtro"
-                element={<ReportExpiringProductsFilterForm />}
+                element={
+                  <RequirePermission resource="discard" action="list">
+                    <ReportDiscardsFilterForm />
+                  </RequirePermission>
+                }
               />
               <Route
                 path="/relatorios/produtos-a-vencer"
-                element={<ReportExpiringProducts />}
+                element={
+                  <RequirePermission resource="product" action="list">
+                    <ReportExpiringProducts />
+                  </RequirePermission>
+                }
               />
-              <Route path="/relatorios/metas" element={<ReportGoals />} />
+              <Route
+                path="/relatorios/produtos-a-vencer/filtro"
+                element={
+                  <RequirePermission resource="product" action="list">
+                    <ReportExpiringProductsFilterForm />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/relatorios/metas"
+                element={
+                  <RequirePermission resource="product" action="list">
+                    <ReportGoals />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/produtos-em-estoque/selecionar"
+                element={
+                  <RequirePermission resource="donation" action="create">
+                    <SelectInStockProducts />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/produtos-em-estoque/selecionar-descarte"
+                element={
+                  <RequirePermission resource="discard" action="create">
+                    <SelectInStockProducts />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/descartes/cadastrar"
+                element={
+                  <RequirePermission resource="discard" action="create">
+                    <DiscardForm />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/descartes"
+                element={
+                  <RequirePermission resource="discard" action="list">
+                    <Discards />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/descartes/:id/visualizar"
+                element={
+                  <RequirePermission resource="discard" action="view">
+                    <DiscardDetails />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="/voluntarios/selecionar"
-                element={<SelectVolunteers />}
+                element={
+                  <RequirePermission resource="volunteer" action="list">
+                    <SelectVolunteers />
+                  </RequirePermission>
+                }
               />
 
-              <Route path="/" element={<AuthGuard />} />
-              <Route path="/locais-de-armazenamento" element={<Salas />} />
+              <Route
+                path="/"
+                element={
+                  <RequirePermission resource="dashboard" action="view">
+                    <AuthGuard />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/locais-de-armazenamento"
+                element={
+                  <RequirePermission resource="sala" action="list">
+                    <Salas />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="/locais-de-armazenamento/cadastro/:id?"
-                element={<SalaForm />}
+                element={
+                  <RequirePermission
+                    resource="sala"
+                    action={({ id }) => (id ? "edit" : "create")}
+                  >
+                    <SalaForm />
+                  </RequirePermission>
+                }
               />
 
-              <Route path="/produtos" element={<Products />} />
-              <Route path="/produtos/cadastrar" element={<ProductForm />} />
-              <Route path="/produtos/selecionar" element={<SelectProducts />} />
+              <Route
+                path="/produtos"
+                element={
+                  <RequirePermission resource="product" action="list">
+                    <Products />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/produtos/cadastrar"
+                element={
+                  <RequirePermission resource="product" action="create">
+                    <ProductForm />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/produtos/selecionar"
+                element={
+                  <RequirePermission resource="product" action="list">
+                    <SelectProducts />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="/produtos/:id/visualizar"
-                element={<ProductDetails />}
+                element={
+                  <RequirePermission resource="product" action="view">
+                    <ProductDetails />
+                  </RequirePermission>
+                }
               />
-              <Route path="/produtos/:id" element={<ProductForm />} />
-              <Route path="/metas" element={<Goals />} />
-              <Route path="/metas/cadastrar" element={<GoalForm />} />
-              <Route path="/metas/:id/visualizar" element={<GoalDetails />} />
+              <Route
+                path="/produtos/:id"
+                element={
+                  <RequirePermission resource="product" action="edit">
+                    <ProductForm />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/metas"
+                element={
+                  <RequirePermission resource="product" action="list">
+                    <Goals />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/metas/cadastrar"
+                element={
+                  <RequirePermission resource="product" action="create">
+                    <GoalForm />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/metas/:id/visualizar"
+                element={
+                  <RequirePermission resource="product" action="view">
+                    <GoalDetails />
+                  </RequirePermission>
+                }
+              />
 
-              <Route path="/unidades-de-medida" element={<MeasuringUnits />} />
+              <Route
+                path="/unidades-de-medida"
+                element={
+                  <RequirePermission resource="measuring_unit" action="list">
+                    <MeasuringUnits />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="/unidades-de-medida/cadastrar"
-                element={<MeasuringUnitsForm />}
+                element={
+                  <RequirePermission resource="measuring_unit" action="create">
+                    <MeasuringUnitsForm />
+                  </RequirePermission>
+                }
               />
               <Route
                 path="/unidades-de-medida/:id/visualizar"
-                element={<MeasuringUnitsDetails />}
+                element={
+                  <RequirePermission resource="measuring_unit" action="view">
+                    <MeasuringUnitsDetails />
+                  </RequirePermission>
+                }
               />
               <Route
                 path="/unidades-de-medida/:id"
-                element={<MeasuringUnitsForm />}
+                element={
+                  <RequirePermission resource="measuring_unit" action="edit">
+                    <MeasuringUnitsForm />
+                  </RequirePermission>
+                }
               />
 
-              <Route path="/tipos-de-alocacao" element={<AllocationTypes />} />
-              <Route path="/niveis-de-acesso" element={<Roles />} />
-              <Route path="/niveis-de-acesso/cadastrar" element={<RolesForm />} />
+              <Route
+                path="/tipos-de-alocacao"
+                element={
+                  <RequirePermission resource="allocation_type" action="list">
+                    <AllocationTypes />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/niveis-de-acesso"
+                element={
+                  <RequirePermission resource="role" action="list">
+                    <Roles />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/niveis-de-acesso/cadastrar"
+                element={
+                  <RequirePermission resource="role" action="create">
+                    <RolesForm />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="/niveis-de-acesso/:id/visualizar"
-                element={<RoleDetailsForm />}
+                element={
+                  <RequirePermission resource="role" action="view">
+                    <RoleDetailsForm />
+                  </RequirePermission>
+                }
               />
-              <Route path="/niveis-de-acesso/:id" element={<RolesForm />} />
+              <Route
+                path="/niveis-de-acesso/:id"
+                element={
+                  <RequirePermission resource="role" action="edit">
+                    <RolesForm />
+                  </RequirePermission>
+                }
+              />
 
-              <Route path="/contas-a-pagar" element={<Bills />} />
-              <Route path="/contas-a-pagar/lancar" element={<CreateBillForm />} />
-              <Route path="/contas-a-pagar/:id/baixa" element={<PayBillForm />} />
+              <Route
+                path="/contas-a-pagar"
+                element={
+                  <RequirePermission resource="bill" action="list">
+                    <Bills />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/contas-a-pagar/lancar"
+                element={
+                  <RequirePermission resource="bill" action="create">
+                    <CreateBillForm />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/contas-a-pagar/:id/baixa"
+                element={
+                  <RequirePermission resource="bill" action="pay">
+                    <PayBillForm />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="/contas-a-pagar/:id/cancelar"
-                element={<CancelBillForm />}
+                element={
+                  <RequirePermission resource="bill" action="delete">
+                    <CancelBillForm />
+                  </RequirePermission>
+                }
               />
               <Route
                 path="/contas-a-pagar/:id/visualizar"
-                element={<ShowBillForm />}
+                element={
+                  <RequirePermission resource="bill" action="view">
+                    <ShowBillForm />
+                  </RequirePermission>
+                }
               />
 
-              <Route path="/beneficiarios" element={<Beneficiaries />} />
+              <Route
+                path="/beneficiarios"
+                element={
+                  <RequirePermission resource="beneficiary" action="list">
+                    <Beneficiaries />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="/beneficiarios/cadastrar"
-                element={<BeneficiaryForm />}
+                element={
+                  <RequirePermission resource="beneficiary" action="create">
+                    <BeneficiaryForm />
+                  </RequirePermission>
+                }
               />
               <Route
                 path="/beneficiarios/:id/visualizar"
-                element={<BeneficiaryDetails />}
+                element={
+                  <RequirePermission resource="beneficiary" action="view">
+                    <BeneficiaryDetails />
+                  </RequirePermission>
+                }
               />
-              <Route path="/beneficiarios/:id" element={<BeneficiaryForm />} />
-              <Route path="/familias" element={<Families />} />
-              <Route path="/familias/cadastrar" element={<FamilyForm />} />
-              <Route path="/atendimentos" element={<Attendances />} />
+              <Route
+                path="/beneficiarios/:id"
+                element={
+                  <RequirePermission resource="beneficiary" action="edit">
+                    <BeneficiaryForm />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/familias"
+                element={
+                  <RequirePermission resource="family" action="list">
+                    <Families />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/familias/cadastrar"
+                element={
+                  <RequirePermission resource="family" action="create">
+                    <FamilyForm />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/atendimentos"
+                element={
+                  <RequirePermission resource="attendance" action="list">
+                    <Attendances />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="/atendimentos/cadastrar/:id"
-                element={<AttendanceForm />}
+                element={
+                  <RequirePermission resource="attendance" action="edit">
+                    <AttendanceForm />
+                  </RequirePermission>
+                }
               />
               <Route
                 path="/atendimentos/cancelar"
-                element={<CancelAttendanceForm />}
+                element={
+                  <RequirePermission resource="attendance" action="delete">
+                    <CancelAttendanceForm />
+                  </RequirePermission>
+                }
               />
               <Route
                 path="/atendimentos/:id/visualizar"
-                element={<AttendanceDetails />}
+                element={
+                  <RequirePermission resource="attendance" action="view">
+                    <AttendanceDetails />
+                  </RequirePermission>
+                }
               />
-              <Route path="/atendimento/:id" element={<EditAttendanceForm />} />
+              <Route
+                path="/atendimento/:id"
+                element={
+                  <RequirePermission resource="attendance" action="edit">
+                    <EditAttendanceForm />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="/familias/:id/visualizar"
-                element={<FamilyDetails />}
+                element={
+                  <RequirePermission resource="family" action="view">
+                    <FamilyDetails />
+                  </RequirePermission>
+                }
               />
-              <Route path="/familias/:id" element={<FamilyForm />} />
-              <Route path="/doadores" element={<App />} />
+              <Route
+                path="/familias/:id"
+                element={
+                  <RequirePermission resource="family" action="edit">
+                    <FamilyForm />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/doadores"
+                element={
+                  <RequirePermission resource="donor" action="list">
+                    <App />
+                  </RequirePermission>
+                }
+              />
 
-              <Route path="/voluntarios" element={<Volunteers />} />
+              <Route
+                path="/voluntarios"
+                element={
+                  <RequirePermission resource="volunteer" action="list">
+                    <Volunteers />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="/voluntarios/cadastrar"
-                element={<CreateVolunteerForm />}
+                element={
+                  <RequirePermission resource="volunteer" action="create">
+                    <CreateVolunteerForm />
+                  </RequirePermission>
+                }
               />
               <Route
                 path="/voluntarios/:id/visualizar"
-                element={<VolunteerDetailsForm />}
+                element={
+                  <RequirePermission resource="volunteer" action="view">
+                    <VolunteerDetailsForm />
+                  </RequirePermission>
+                }
               />
-              <Route path="/voluntarios/:id" element={<EditVolunteerForm />} />
+              <Route
+                path="/voluntarios/:id"
+                element={
+                  <RequirePermission resource="volunteer" action="edit">
+                    <EditVolunteerForm />
+                  </RequirePermission>
+                }
+              />
 
-              <Route path="/alocacoes" element={<Allocations />} />
-              <Route path="/alocacoes/cadastrar" element={<AllocationForm />} />
+              <Route
+                path="/alocacoes"
+                element={
+                  <RequirePermission resource="volunteer" action="list">
+                    <Allocations />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/alocacoes/cadastrar"
+                element={
+                  <RequirePermission resource="volunteer" action="create">
+                    <AllocationForm />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="/alocacoes/voluntario/:volunteerId"
-                element={<AllocationForm />}
+                element={
+                  <RequirePermission resource="volunteer" action="create">
+                    <AllocationForm />
+                  </RequirePermission>
+                }
               />
               <Route
                 path="/alocacoes/:id/visualizar"
-                element={<AllocationDetails />}
+                element={
+                  <RequirePermission resource="volunteer" action="view">
+                    <AllocationDetails />
+                  </RequirePermission>
+                }
               />
-              <Route path="/alocacoes/:id" element={<AllocationForm />} />
+              <Route
+                path="/alocacoes/:id"
+                element={
+                  <RequirePermission resource="volunteer" action="edit">
+                    <AllocationForm />
+                  </RequirePermission>
+                }
+              />
 
-              <Route path="/usuarios" element={<Users />} />
-              <Route path="/usuarios/cadastrar" element={<CreateUsersForm />} />
+              <Route
+                path="/usuarios"
+                element={
+                  <RequirePermission resource="user" action="list">
+                    <Users />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/usuarios/cadastrar"
+                element={
+                  <RequirePermission resource="user" action="create">
+                    <CreateUsersForm />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="/usuarios/:id/visualizar"
-                element={<UserDetailsForm />}
+                element={
+                  <RequirePermission resource="user" action="view">
+                    <UserDetailsForm />
+                  </RequirePermission>
+                }
               />
-              <Route path="/usuarios/:id" element={<EditUserForm />} />
+              <Route
+                path="/usuarios/:id"
+                element={
+                  <RequirePermission resource="user" action="edit">
+                    <EditUserForm />
+                  </RequirePermission>
+                }
+              />
 
               <Route path="*" element={<NotFoundPage />} />
             </Route>

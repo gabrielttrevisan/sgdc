@@ -6,6 +6,7 @@ import { ShowIcon } from "../../components/icons/ShowIcon";
 import { VisuallyHidden } from "../../components/accessibility/visually-hidden/VisuallyHidden";
 import { AddLargeIcon } from "../../components/icons/AddLargeIcon";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 import RolesService from "../../service/RolesService";
 import { useNavigate } from "react-router";
 import { useRef } from "react";
@@ -95,6 +96,7 @@ export const Roles = WithAuthGuard(() => {
       <DataGrid
         ref={dataGridRef}
         columns={columns}
+        resource="role"
         paginatableService={RolesService}
         singularName="nível de acesso"
         pluralName="níveis de acesso"
@@ -178,14 +180,16 @@ export const Roles = WithAuthGuard(() => {
           },
         ]}
       >
-        <button
-          type="button"
-          onClick={() => navigate("/niveis-de-acesso/cadastrar")}
-          className="button-block --solid --btn-safe"
-        >
-          <AddLargeIcon />
-          <span>Cadastrar Nível de Acesso</span>
-        </button>
+        <Can resource="role" action="create">
+          <button
+            type="button"
+            onClick={() => navigate("/niveis-de-acesso/cadastrar")}
+            className="button-block --solid --btn-safe"
+          >
+            <AddLargeIcon />
+            <span>Cadastrar Nível de Acesso</span>
+          </button>
+        </Can>
       </DataGrid>
     </>
   );

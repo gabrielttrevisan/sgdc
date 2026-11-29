@@ -1,5 +1,6 @@
 import { maskCPFWithLastDigits } from "../lib/functions/unmask.js";
 import { EditIcon } from "./icons/EditIcon";
+import { Can } from "./auth/Can.jsx";
 
 export default function DonorTable({ donors, onEdit, sortAscending, onSort }) {
 
@@ -35,16 +36,18 @@ export default function DonorTable({ donors, onEdit, sortAscending, onSort }) {
               <td>{new Date(donor.BIRTH_DATE).toLocaleDateString("pt-br")}</td>
               <td>{donor.PHONE || "-"}</td>
               <td className="actions">
-                <button
-                  className="edit"
-                  onClick={() => onEdit(donor.id)}
-                  type="button"
-                  title="Editar doador"
-                  aria-label="Editar doador"
-                >
-                  <EditIcon />
-                  Editar
-                </button>
+                <Can resource="donor" action="edit">
+                  <button
+                    className="edit"
+                    onClick={() => onEdit(donor.id)}
+                    type="button"
+                    title="Editar doador"
+                    aria-label="Editar doador"
+                  >
+                    <EditIcon />
+                    Editar
+                  </button>
+                </Can>
               </td>
             </tr>
           ))

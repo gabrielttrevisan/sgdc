@@ -103,6 +103,7 @@ export const ReportExpiringProducts = WithAuthGuard(function () {
   return (
     <DataGrid
       columns={columns}
+      resource="product"
       paginatableService={reportService}
       singularName="produto a vencer"
       pluralName="produtos a vencer"

@@ -59,6 +59,9 @@ Antes de executar os arquivos SQLs, deve-se criar um banco de dados com o nome c
 10. Rode `sala.sql`
 11. Rode `volunteers.sql`
 12. Rode `allocations.sql`
+<<<<<<< HEAD
 13. Rode `in_stock_products.sql`
 14. Rode `collections.sql`
 15. Rode `in_stock_products_discard.sql`
+=======
+>>>>>>> cb686850c08b9916677861a6d939dea41794ec4e

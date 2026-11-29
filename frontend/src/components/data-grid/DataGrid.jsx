@@ -14,6 +14,7 @@ import { DataGridFilter } from "./grid/DataGridFilter";
 import { IsDataGridMobileProvider } from "./context/IsDataGridMobileProvider";
 import { DataGridHeader } from "./grid/DataGridHeader";
 import { DataGridHeaderActions } from "./grid/DataGridHeaderActions";
+import { usePermissions } from "../../hooks/usePermissions";
 
 import "./DataGrid.css";
 import { DataGridWrapper } from "./grid/DataGridWrapper";
@@ -59,6 +60,7 @@ import { DataGridWrapper } from "./grid/DataGridWrapper";
  * @template T
  * @typedef {Object} DataGridProps
  * @prop {import("../action-list/ActionList").ActionConfig<T>[]} [actionsConfig]
+ * @prop {string} [resource]
  * @prop {import("../../global").PaginatableService<T>} paginatableService
  * @prop {DataGridColumn[]} columns
  * @prop {string} [singularName]
@@ -87,6 +89,7 @@ import { DataGridWrapper } from "./grid/DataGridWrapper";
  */
 export function DataGrid({
   actionsConfig,
+  resource,
   paginatableService,
   pluralName,
   singularName,
@@ -123,6 +126,9 @@ export function DataGrid({
     query: undefined,
     loading: false,
   });
+
+  const { filterActions } = usePermissions();
+  const permittedActions = filterActions(actionsConfig, resource);
 
   const getPage = useCallback(
     (
@@ -243,7 +249,7 @@ export function DataGrid({
             aria-rowcount={page.items.length}
             aria-labelledby={`data-grid-title-${pluralName}`}
           >
-            <DataGridFilterList hasActions={Boolean(actionsConfig)}>
+            <DataGridFilterList hasActions={Boolean(permittedActions?.length)}>
               {columns.map((column) => (
                 <DataGridFilter
                   key={column.id}
@@ -338,11 +344,11 @@ export function DataGrid({
                     </DataGridItemProp>
                   ))}
 
-                  {actionsConfig && (
+                  {permittedActions?.length > 0 && (
                     <DataGridItemActions
                       className={actionsCellClassName}
                       target={item}
-                      actions={actionsConfig}
+                      actions={permittedActions}
                       wrapperProps={
                         index === 0 ? firstActionButtonProps : undefined
                       }

@@ -63,9 +63,11 @@ export default class AuthModel {
 
       return [
         {
-          token: jwt.sign({ user: userData }, env.JWT_SECRET, {
-            expiresIn: env.JWT_EXPIRES_IN,
-          }),
+          token: jwt.sign(
+            { user: userData, permissions: foundUser.permissions },
+            env.JWT_SECRET,
+            { expiresIn: env.JWT_EXPIRES_IN },
+          ),
           user: userData,
           permissions: foundUser.permissions,
         },
