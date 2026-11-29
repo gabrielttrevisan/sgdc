@@ -5,6 +5,7 @@ import { ShowIcon } from "../../components/icons/ShowIcon";
 import { AddLargeIcon } from "../../components/icons/AddLargeIcon";
 import { VisuallyHidden } from "../../components/accessibility/visually-hidden/VisuallyHidden";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 import GoalsService from "../../service/GoalsService";
 
 import "./Goals.css";
@@ -62,6 +63,7 @@ export const Goals = WithAuthGuard(() => {
     <DataGrid
       ref={dataGridRef}
       columns={columns}
+      resource="product"
       paginatableService={GoalsService}
       singularName="meta"
       pluralName="Metas"
@@ -84,14 +86,16 @@ export const Goals = WithAuthGuard(() => {
         },
       ]}
     >
-      <button
-        type="button"
-        onClick={() => navigate("/metas/cadastrar")}
-        className="button-block --solid --btn-safe"
-      >
-        <AddLargeIcon />
-        <span>Cadastrar Meta</span>
-      </button>
+      <Can resource="product" action="create">
+        <button
+          type="button"
+          onClick={() => navigate("/metas/cadastrar")}
+          className="button-block --solid --btn-safe"
+        >
+          <AddLargeIcon />
+          <span>Cadastrar Meta</span>
+        </button>
+      </Can>
     </DataGrid>
   );
 });

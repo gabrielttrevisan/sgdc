@@ -11,6 +11,7 @@ import { VisuallyHidden } from "../../components/accessibility/visually-hidden/V
 import { SensitiveModal } from "../../components/sensitive-modal/SensitiveModal";
 import Toast from "../../components/toast/ToastStorage";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 import ProductsService from "../../service/ProductsService";
 import { SnowIcon } from "../../components/icons/SnowIcon.jsx";
 import { ProductBadge } from "./components/ProductBadge.jsx";
@@ -85,6 +86,7 @@ export default WithAuthGuard(function Products() {
       <DataGrid
         ref={dataGridRef}
         columns={columns}
+        resource="product"
         paginatableService={ProductsService}
         singularName="produto"
         pluralName="produtos"
@@ -135,14 +137,16 @@ export default WithAuthGuard(function Products() {
           },
         ]}
       >
-        <button
-          type="button"
-          onClick={() => navigate("/produtos/cadastrar")}
-          className="button-block --solid --btn-safe"
-        >
-          <AddLargeIcon />
-          <span>Cadastrar Produto</span>
-        </button>
+        <Can resource="product" action="create">
+          <button
+            type="button"
+            onClick={() => navigate("/produtos/cadastrar")}
+            className="button-block --solid --btn-safe"
+          >
+            <AddLargeIcon />
+            <span>Cadastrar Produto</span>
+          </button>
+        </Can>
       </DataGrid>
     </>
   );

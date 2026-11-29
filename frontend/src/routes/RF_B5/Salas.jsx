@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { useNavigate } from "react-router";
 
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 import { DataGrid } from "../../components/data-grid/DataGrid.jsx";
 import { SensitiveModal } from "../../components/sensitive-modal/SensitiveModal.jsx";
 import { AddLargeIcon } from "../../components/icons/AddLargeIcon.jsx";
@@ -72,6 +73,7 @@ const Salas = WithAuthGuard(function Armaz() {
       <DataGrid
         ref={dataGridRef}
         columns={columns}
+        resource="sala"
         paginatableService={SalasService}
         singularName="local de armazenamento"
         pluralName="locais de armazenamento"
@@ -143,20 +145,22 @@ const Salas = WithAuthGuard(function Armaz() {
           },
         ]}
       >
-        <button
-          type="button"
-          onClick={() => navigate("/locais-de-armazenamento/cadastro")}
-          className="button-block --solid --btn-safe"
-          {...registerStepEl({
-            title: "Cadastro",
-            order: 7,
-            content:
-              "Clique aqui para cadastrar um novo local de armazenamento.",
-          })}
-        >
-          <AddLargeIcon />
-          <span>Cadastrar local de armazenamento</span>
-        </button>
+        <Can resource="sala" action="create">
+          <button
+            type="button"
+            onClick={() => navigate("/locais-de-armazenamento/cadastro")}
+            className="button-block --solid --btn-safe"
+            {...registerStepEl({
+              title: "Cadastro",
+              order: 7,
+              content:
+                "Clique aqui para cadastrar um novo local de armazenamento.",
+            })}
+          >
+            <AddLargeIcon />
+            <span>Cadastrar local de armazenamento</span>
+          </button>
+        </Can>
       </DataGrid>
     </>
   );

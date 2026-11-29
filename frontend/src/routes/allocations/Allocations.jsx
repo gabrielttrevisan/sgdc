@@ -11,6 +11,7 @@ import { VisuallyHidden } from "../../components/accessibility/visually-hidden/V
 import { SensitiveModal } from "../../components/sensitive-modal/SensitiveModal";
 import Toast from "../../components/toast/ToastStorage";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 import AllocationsService from "../../service/AllocationsService";
 
 import "./Allocations.css";
@@ -98,6 +99,7 @@ export const Allocations = WithAuthGuard(() => {
       <DataGrid
         ref={dataGridRef}
         columns={columns}
+        resource="volunteer"
         paginatableService={AllocationsService}
         singularName="alocação"
         pluralName="alocações"
@@ -159,15 +161,17 @@ export const Allocations = WithAuthGuard(() => {
           },
         ]}
       >
-        <button
-          type="button"
-          onClick={() => navigate("/alocacoes/cadastrar")}
-          className="button-block --solid --btn-safe"
-        >
-          <AddLargeIcon />
+        <Can resource="volunteer" action="create">
+          <button
+            type="button"
+            onClick={() => navigate("/alocacoes/cadastrar")}
+            className="button-block --solid --btn-safe"
+          >
+            <AddLargeIcon />
 
-          <span>Cadastrar Alocação</span>
-        </button>
+            <span>Cadastrar Alocação</span>
+          </button>
+        </Can>
       </DataGrid>
     </>
   );

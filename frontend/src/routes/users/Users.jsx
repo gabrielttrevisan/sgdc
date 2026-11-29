@@ -8,6 +8,7 @@ import { AddLargeIcon } from "../../components/icons/AddLargeIcon.jsx";
 import { VisuallyHidden } from "../../components/accessibility/visually-hidden/VisuallyHidden.jsx";
 import Toast from "../../components/toast/ToastStorage.js";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 import UsersService from "../../service/UsersService.js";
 import { AtoZIconDesc } from "../../components/icons/AtoZIconDesc.jsx";
 import { UserForbidIcon } from "../../components/icons/UserForbidIcon.jsx";
@@ -90,6 +91,7 @@ export const Users = WithAuthGuard(() => {
       <DataGrid
         ref={dataGridRef}
         columns={columns}
+        resource="user"
         paginatableService={UsersService}
         singularName="usuário"
         pluralName="usuários"
@@ -171,15 +173,17 @@ export const Users = WithAuthGuard(() => {
           },
         ]}
       >
-        <button
-          type="button"
-          onClick={handleCreate}
-          className="button-block --solid --btn-safe"
-        >
-          <AddLargeIcon />
+        <Can resource="user" action="create">
+          <button
+            type="button"
+            onClick={handleCreate}
+            className="button-block --solid --btn-safe"
+          >
+            <AddLargeIcon />
 
-          <span>Cadastrar Usuário</span>
-        </button>
+            <span>Cadastrar Usuário</span>
+          </button>
+        </Can>
       </DataGrid>
     </>
   );

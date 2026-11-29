@@ -140,6 +140,7 @@ export const ReportDiscards = WithAuthGuard(function Discards() {
     <DataGrid
       ref={dataGridRef}
       columns={columns}
+      resource="discard"
       paginatableService={reportDiscardsService}
       singularName="descarte"
       pluralName="descartes"

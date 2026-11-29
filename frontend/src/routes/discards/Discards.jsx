@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useNavigate } from "react-router";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 import { VisuallyHidden } from "../../components/accessibility/visually-hidden/VisuallyHidden.jsx";
 import { DataGrid } from "../../components/data-grid/DataGrid.jsx";
 import { ShowIcon } from "../../components/icons/ShowIcon.jsx";
@@ -39,6 +40,7 @@ export const Discards = WithAuthGuard(function Discards() {
     <DataGrid
       ref={dataGridRef}
       columns={columns}
+      resource="discard"
       paginatableService={DiscardsService}
       singularName="descarte"
       pluralName="descartes"
@@ -60,14 +62,16 @@ export const Discards = WithAuthGuard(function Discards() {
         },
       ]}
     >
-      <button
-        type="button"
-        onClick={() => navigate("/descartes/cadastrar")}
-        className="button-block --solid --btn-safe"
-      >
-        <AddLargeIcon />
-        <span>Registrar descarte</span>
-      </button>
+      <Can resource="discard" action="create">
+        <button
+          type="button"
+          onClick={() => navigate("/descartes/cadastrar")}
+          className="button-block --solid --btn-safe"
+        >
+          <AddLargeIcon />
+          <span>Registrar descarte</span>
+        </button>
+      </Can>
     </DataGrid>
   );
 });

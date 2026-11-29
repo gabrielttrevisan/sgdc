@@ -105,6 +105,7 @@ export const ReportGoals = WithAuthGuard(function ReportGoals() {
   return (
     <DataGrid
       columns={columns}
+      resource="product"
       paginatableService={reportService}
       singularName="meta"
       pluralName="Metas"

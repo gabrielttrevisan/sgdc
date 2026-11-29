@@ -13,6 +13,7 @@ import { AtoZIconDesc } from "../../components/icons/AtoZIconDesc";
 import AllocationTypesService from "../../service/AllocationTypesService";
 import { AllocationTypeFormModal } from "./components/allocation-type-form-modal/AllocationTypeFormModal";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
+import { Can } from "../../components/auth/Can.jsx";
 
 import "./AllocationTypes.css";
 
@@ -115,6 +116,7 @@ export const AllocationTypes = WithAuthGuard(() => {
       <DataGrid
         ref={dataGridRef}
         columns={columns}
+        resource="allocation_type"
         paginatableService={AllocationTypesService}
         singularName="tipo de alocação"
         pluralName="tipos de alocação"
@@ -173,15 +175,17 @@ export const AllocationTypes = WithAuthGuard(() => {
           },
         ]}
       >
-        <button
-          type="button"
-          onClick={() => formModalRef.current?.toggle()}
-          className="button-block --solid --btn-safe"
-        >
-          <AddLargeIcon />
+        <Can resource="allocation_type" action="create">
+          <button
+            type="button"
+            onClick={() => formModalRef.current?.toggle()}
+            className="button-block --solid --btn-safe"
+          >
+            <AddLargeIcon />
 
-          <span>Cadastrar Tipo de Alocação</span>
-        </button>
+            <span>Cadastrar Tipo de Alocação</span>
+          </button>
+        </Can>
       </DataGrid>
     </>
   );
