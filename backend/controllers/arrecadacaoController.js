@@ -1,8 +1,9 @@
 
 import promisePool from "../config/database.js";
-<<<<<<< HEAD
 import ExcelJS from "exceljs";
 import PDFDocument from "pdfkit";
+import InStockProductModel from "../models/InStockProduct.model.js";
+import { createSQLFunctor } from "../models/core/sql.js";
 
 function isValidDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value))
@@ -190,10 +191,6 @@ function createPdfReport(report) {
     document.end();
   });
 }
-=======
-import InStockProductModel from "../models/InStockProduct.model.js";
-import { createSQLFunctor } from "../models/core/sql.js";
->>>>>>> cd827e630c6be5bb8f8ad3a5b7e7d3661bb00a0d
 
 // ============================================
 // RF_F1 - LANÇAR ARRECADAÇÃO
