@@ -93,44 +93,6 @@ createRoot(document.getElementById("root")).render(
               />
               <Route path="/produtos-em-estoque" element={<InStockProducts />} />
 
-<<<<<<< HEAD
-            <Route path="/arrecadacoes" element={<Arrecadacoes />} />
-            <Route
-              path="/doacoes/cadastrar/:beneficiaryId"
-              element={<DonationForm />}
-            />
-            <Route
-              path="/doacoes/:id/visualizar"
-              element={<DonationDetails />}
-            />
-            <Route path="/doacoes" element={<Donations />} />
-            <Route
-              path="/relatorios/doacoes"
-              element={<DonationsReport />}
-            />
-            <Route
-              path="/relatorios/arrecadacoes"
-              element={<ArrecadacoesReport />}
-            />
-            <Route
-              path="/produtos-em-estoque/selecionar"
-              element={<SelectInStockProducts />}
-            />
-            <Route
-              path="/produtos-em-estoque/selecionar-descarte"
-              element={<SelectInStockProducts />}
-            />
-            <Route path="/descartes/cadastrar" element={<DiscardForm />} />
-            <Route path="/descartes" element={<Discards />} />
-            <Route
-              path="/descartes/:id/visualizar"
-              element={<DiscardDetails />}
-            />
-            <Route
-              path="/voluntarios/selecionar"
-              element={<SelectVolunteers />}
-            />
-=======
               <Route path="/arrecadacoes" element={<Arrecadacoes />} />
               <Route
                 path="/doacoes/cadastrar/:beneficiaryId"
@@ -141,6 +103,14 @@ createRoot(document.getElementById("root")).render(
                 element={<DonationDetails />}
               />
               <Route path="/doacoes" element={<Donations />} />
+              <Route
+                path="/relatorios/doacoes"
+                element={<DonationsReport />}
+              />
+              <Route
+                path="/relatorios/arrecadacoes"
+                element={<ArrecadacoesReport />}
+              />
               <Route
                 path="/produtos-em-estoque/selecionar"
                 element={<SelectInStockProducts />}
@@ -173,7 +143,6 @@ createRoot(document.getElementById("root")).render(
                 path="/voluntarios/selecionar"
                 element={<SelectVolunteers />}
               />
->>>>>>> cd827e630c6be5bb8f8ad3a5b7e7d3661bb00a0d
 
               <Route path="/" element={<AuthGuard />} />
               <Route path="/locais-de-armazenamento" element={<Salas />} />
