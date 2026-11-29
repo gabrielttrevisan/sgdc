@@ -1,8 +1,9 @@
 
 import promisePool from "../config/database.js";
-<<<<<<< HEAD
 import ExcelJS from "exceljs";
 import PDFDocument from "pdfkit";
+import InStockProductModel from "../models/InStockProduct.model.js";
+import { createSQLFunctor } from "../models/core/sql.js";
 
 function isValidDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value))
@@ -190,11 +191,6 @@ function createPdfReport(report) {
     document.end();
   });
 }
-=======
-import InStockProductModel from "../models/InStockProduct.model.js";
-import { createSQLFunctor } from "../models/core/sql.js";
->>>>>>> cd827e630c6be5bb8f8ad3a5b7e7d3661bb00a0d
-
 // ============================================
 // RF_F1 - LANÇAR ARRECADAÇÃO
 // ============================================
@@ -626,15 +622,40 @@ export async function criarArrecadacao(req, res) {
     // 7. ATUALIZAR O ESTOQUE
     // ========================================
 
-    const stockChanges = itensValidados.map((item) => ({
-      productId: item.productId,
-      total: item.quantidade,
-      expiresAt: item.dataVencimento,
-      rooms: [{
-        id: item.salaId,
-        count: item.quantidade,
-      }],
-    }));
+    const stockChangesByProduct = new Map();
+
+    for (const item of itensValidados) {
+      const key = `${item.productId}:${item.dataVencimento}`;
+      const existing = stockChangesByProduct.get(key);
+
+      if (existing) {
+        existing.total += item.quantidade;
+        const existingRoom = existing.rooms.find(
+          (room) => room.id === item.salaId,
+        );
+
+        if (existingRoom) {
+          existingRoom.count += item.quantidade;
+        } else {
+          existing.rooms.push({
+            id: item.salaId,
+            count: item.quantidade,
+          });
+        }
+      } else {
+        stockChangesByProduct.set(key, {
+          productId: item.productId,
+          total: item.quantidade,
+          expiresAt: item.dataVencimento,
+          rooms: [{
+            id: item.salaId,
+            count: item.quantidade,
+          }],
+        });
+      }
+    }
+
+    const stockChanges = Array.from(stockChangesByProduct.values());
 
     const [stockUpdated, stockError] =
       await InStockProductModel.updateStock(
@@ -649,6 +670,16 @@ export async function criarArrecadacao(req, res) {
         "Erro ao atualizar o estoque da arrecadação:",
         stockError
       );
+
+      if (
+        stockError?.code === "ER_NO_SUCH_TABLE" ||
+        stockError?.errno === 1146
+      ) {
+        return res.status(500).json({
+          message:
+            "Tabela de estoque não encontrada. Execute o arquivo backend/sql/in_stock_products.sql no banco configurado.",
+        });
+      }
 
       return res.status(500).json({
         message: "Erro ao atualizar o estoque.",

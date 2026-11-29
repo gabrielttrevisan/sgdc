@@ -21,7 +21,6 @@ import arrecadacaoRouter from "./routes/arrecadacao.route.js";
 
 import billsRouter from "./routes/bill.route.js";
 import inStockProductsRouter from "./routes/inStockProducts.route.js";
-import InStockProductModel from "./models/InStockProduct.model.js";
 import attendanceRouter from "./routes/attendance.route.js";
 import donationsRouter from "./routes/donations.route.js";
 import discardsRouter from "./routes/discards.route.js";
@@ -66,6 +65,17 @@ protectedRoutes.use("/goals", goalsRouter);
 
 app.use("/", protectedRoutes);
 app.use(notFoundHandler);
+
+app.use((error, _req, res, _next) => {
+  console.error("Erro interno do servidor:", error);
+  res.status(500).send({
+    data: null,
+    error: {
+      code: "INTERNAL_SERVER_ERROR",
+      message: "Erro interno do servidor",
+    },
+  });
+});
 
 app.listen(env.PORT, () => {
   console.log("Allowed origins: ", env.FRONTEND_URL);

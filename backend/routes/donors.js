@@ -1,18 +1,19 @@
-import express from "express"
-const router = express.Router()
+import express from "express";
+import CadastroController from "../controllers/cadastroController.js";
 
-import CadastroController from "../controllers/cadastroController.js"
+const router = express.Router();
 
 // LISTAR /api/donors
-router.get("/", CadastroController.listarTodos)
+router.get("/", CadastroController.listarTodos);
+router.get("/:id", CadastroController.listarPorId);
 
 // CADASTRAR /api/donors 
-router.post("/", CadastroController.criar)
+router.post("/", CadastroController.criar);
 
 // EDITAR /api/donors/:id
-router.put("/:id", CadastroController.atualizar)
+router.put("/:id", CadastroController.atualizar);
 
 // EXCLUIR /api/donors/:id
-router.delete("/:id", CadastroController.excluir)
+router.delete("/:id", CadastroController.excluir);
 
-export default router
+export default router;

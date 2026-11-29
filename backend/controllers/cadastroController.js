@@ -51,12 +51,12 @@ class CadastroController {
             return res.status(400).json({ error: 'Data de nascimento inválida' });
         }
 
-        const cpfExists = await CadastroModel.findByCPF(cpf);
-        if (cpfExists) {
-            return res.status(400).json({ error: 'CPF já cadastrado' });
-        }
-
         try {
+            const cpfExists = await CadastroModel.findByCPF(cpf);
+            if (cpfExists) {
+                return res.status(400).json({ error: 'CPF já cadastrado' });
+            }
+
             const result = await CadastroModel.create(name, cpf, phone, gender, birthDate, age);
             res.status(201).json({
                 message: 'Doador criado com sucesso!',
@@ -84,12 +84,12 @@ class CadastroController {
             return res.status(400).json({ error: 'Data de nascimento inválida' });
         }
 
-        const cpfExists = await CadastroModel.findByCPFExcludingId(cpf, id);
-        if (cpfExists) {
-            return res.status(400).json({ error: 'CPF já cadastrado por outro doador' });
-        }
-
         try {
+            const cpfExists = await CadastroModel.findByCPFExcludingId(cpf, id);
+            if (cpfExists) {
+                return res.status(400).json({ error: 'CPF já cadastrado por outro doador' });
+            }
+
             const donor = await CadastroModel.findById(id);
             if (!donor) return res.status(404).json({ error: 'Doador não encontrado' });
 

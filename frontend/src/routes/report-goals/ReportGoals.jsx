@@ -6,6 +6,7 @@ import PrintButton from "../../components/print-button/PrintButton.jsx";
 import HelpButton from "../../components/help-button/HelpButton.jsx";
 import Toast from "../../components/toast/ToastStorage.js";
 import useTourGuide from "../../hooks/useTourGuide.js";
+import formatDate from "../../lib/format/date.js";
 import GoalsService from "../../service/GoalsService.js";
 
 const reportService = {

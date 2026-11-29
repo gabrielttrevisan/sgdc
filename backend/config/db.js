@@ -36,11 +36,8 @@ class Database {
   }
 
   async connect() {
-    if (!this.#pool) this.#pool = await mysql.createPool(this.#info);
-
-    if (this.#pool.state === "disconnected") await this.#pool.connect();
-
-    return await this.#pool.getConnection();
+    if (!this.#pool) this.#pool = mysql.createPool(this.#info);
+    return this.#pool.getConnection();
   }
 }
 

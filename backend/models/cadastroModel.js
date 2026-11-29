@@ -30,18 +30,18 @@ class CadastroModel {
     return rows[0]
   }
 
-  static async create(name, cpf, phone, gender, birthDate) {
+  static async create(name, cpf, phone, gender, birthDate, age) {
       const [result] = await db.query(
-        "INSERT INTO donors (name, cpf, phone, gender, birth_date) VALUES (?, ?, ?, ?, ?)",
-        [name, cpf, phone, gender, birthDate]
+        "INSERT INTO donors (name, cpf, phone, gender, birth_date, age) VALUES (?, ?, ?, ?, ?, ?)",
+        [name, cpf, phone, gender, birthDate, age]
     )
     return result
   }
 
-  static async update(id, name, cpf, phone, gender, birthDate) {
+  static async update(id, name, cpf, phone, gender, birthDate, age) {
       const [result] = await db.query(
-        "UPDATE donors SET name=?, cpf=?, phone=?, gender=?, birth_date=? WHERE id= ?",
-        [name, cpf, phone, gender, birthDate, id]
+        "UPDATE donors SET name=?, cpf=?, phone=?, gender=?, birth_date=?, age=? WHERE id=?",
+        [name, cpf, phone, gender, birthDate, age, id]
     )
     return result
   }
