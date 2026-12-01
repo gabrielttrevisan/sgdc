@@ -63,6 +63,12 @@ import { ReportDiscardsFilterForm } from "./routes/report-discards/ReportDiscard
 import { ReportExpiringProducts } from "./routes/report-expiring-products/ReportExpiringProducts.jsx";
 import { ReportExpiringProductsFilterForm } from "./routes/report-expiring-products/ReportExpiringProductsFilterForm.jsx";
 import { ReportGoals } from "./routes/report-goals/ReportGoals.jsx";
+import {
+  ReportCollectionsDonations,
+} from "./routes/report-collections-donations/ReportCollectionsDonations.jsx";
+import {
+  ReportCollectionsDonationsFilterForm,
+} from "./routes/report-collections-donations/ReportCollectionsDonationsFilterForm.jsx";
 import DonationDetails from "./routes/donations/DonationDetails.jsx";
 import DiscardForm from "./routes/discards/DiscardForm.jsx";
 import { Discards } from "./routes/discards/Discards.jsx";
@@ -150,6 +156,26 @@ createRoot(document.getElementById("root")).render(
                 element={
                   <RequirePermission resource="product" action="list">
                     <ArrecadacoesReport />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/relatorios/doacoes-x-arrecadações"
+                element={
+                  <RequirePermission resource="product" action="list">
+                    <RequirePermission resource="donation" action="list">
+                      <ReportCollectionsDonations />
+                    </RequirePermission>
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="/relatorios/doacoes-x-arrecadações/filtro"
+                element={
+                  <RequirePermission resource="product" action="list">
+                    <RequirePermission resource="donation" action="list">
+                      <ReportCollectionsDonationsFilterForm />
+                    </RequirePermission>
                   </RequirePermission>
                 }
               />

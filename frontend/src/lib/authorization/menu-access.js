@@ -23,6 +23,10 @@ export const MENU_PERMISSIONS = {
   "/tipos-de-alocacao": { resource: "allocation_type", action: "list" },
   "/relatorios/doacoes": { resource: "donation", action: "list" },
   "/relatorios/arrecadacoes": { resource: "product", action: "list" },
+  "/relatorios/doacoes-x-arrecadações": [
+    { resource: "product", action: "list" },
+    { resource: "donation", action: "list" },
+  ],
   "/relatorios/metas": { resource: "product", action: "list" },
   "/relatorios/produtos-a-vencer": { resource: "product", action: "list" },
   "/relatorios/descartes": { resource: "discard", action: "list" },
@@ -42,6 +46,11 @@ export function isMenuItemAllowed(item, permissions) {
     );
 
   const permission = MENU_PERMISSIONS[item?.path];
+
+  if (Array.isArray(permission))
+    return permission.every(({ resource, action }) =>
+      hasPermission(permissions, resource, action),
+    );
 
   return permission
     ? hasPermission(permissions, permission.resource, permission.action)
