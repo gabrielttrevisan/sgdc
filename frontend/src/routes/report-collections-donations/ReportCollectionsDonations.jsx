@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
 import { DataGrid } from "../../components/data-grid/DataGrid.jsx";
 import FilterButton from "../../components/filter-button/FilterButton.jsx";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
 import PrintButton from "../../components/print-button/PrintButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
 import CollectionDonationReportService from "../../service/CollectionDonationReportService.js";
 import {
   formatDate,
@@ -26,6 +28,36 @@ export const ReportCollectionsDonations = WithAuthGuard(
     const navigate = useNavigate();
     const { state: historyState } = useLocation();
     const [dateRange] = useState(() => getDateRange(historyState));
+    const actionsButtonRef = useRef(null);
+    const { start, registerStepEl } = useTourGuide(
+      "report-collections-donations",
+      {
+        onBeforeStart() {
+          if (
+            matchMedia("(max-width: 768px)").matches &&
+            actionsButtonRef.current
+          ) {
+            actionsButtonRef.current.open();
+          }
+        },
+        onBeforeStepChange(from, to) {
+          if (
+            !actionsButtonRef.current ||
+            !matchMedia("(max-width: 768px)").matches
+          )
+            return;
+
+          if (from === 0 && to === 1) {
+            actionsButtonRef.current.close();
+          } else if (from === 1 && to === 0) {
+            actionsButtonRef.current.open();
+          }
+        },
+        onFinish() {
+          actionsButtonRef.current?.close();
+        },
+      },
+    );
 
     const columns = [
       {
@@ -71,8 +103,27 @@ export const ReportCollectionsDonations = WithAuthGuard(
         noSearch
         emptyMessage="Nenhum resultado encontrado"
         getCustomFilter={() => dateRange}
+        afterLabel={<HelpButton onClick={start} />}
+        paginationInfoProps={registerStepEl({
+          content:
+            "Este relatório mostra a quantidade de arrecadações e doações, as unidades movimentadas e o percentual doado.",
+          order: 2,
+          title: "Resultado",
+        })}
+        paginationProps={registerStepEl({
+          content: "O relatório contém um resultado consolidado para o período.",
+          order: 3,
+          title: "Resultado",
+        })}
+        actionsButtonRef={actionsButtonRef}
       >
         <FilterButton
+          {...registerStepEl({
+            content:
+              "Altere a data inicial e a data final para consultar outro período.",
+            order: 1,
+            title: "Filtro",
+          })}
           onClick={() =>
             navigate("/relatorios/doacoes-x-arrecadações/filtro", {
               state: dateRange,
