@@ -14,6 +14,9 @@ import { SensitiveModal } from "../../components/sensitive-modal/SensitiveModal"
 import Toast from "../../components/toast/ToastStorage";
 import { LargeCloseIcon } from "../../components/icons/LargeCloseIcon.jsx";
 import { CheckIcon } from "../../components/icons/CheckIcon.jsx";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
+import getDataGridTourGuideOptions from "../../hooks/getDataGridTourGuideOptions.js";
 
 const DESCRIPTION_CLAMP_MAX = 36;
 
@@ -21,6 +24,11 @@ export const Roles = WithAuthGuard(() => {
   const navigate = useNavigate();
   const dataGridRef = useRef(null);
   const modalRef = useRef(null);
+  const actionsButtonRef = useRef(null);
+  const { start, registerStepEl } = useTourGuide(
+    "roles",
+    getDataGridTourGuideOptions(actionsButtonRef),
+  );
 
   const columns = [
     {
@@ -105,6 +113,28 @@ export const Roles = WithAuthGuard(() => {
         keyProp="id"
         sortKeyDefault="name"
         sortTypeDefault="asc"
+        afterLabel={<HelpButton onClick={start} />}
+        actionsButtonRef={actionsButtonRef}
+        searchBoxProps={registerStepEl({
+          content: "Pesquise níveis de acesso pelo título ou pela descrição.",
+          order: 1,
+          title: "Busca",
+        })}
+        paginationInfoProps={registerStepEl({
+          content: "Confira quantos níveis de acesso estão sendo exibidos e o total cadastrado.",
+          order: 2,
+          title: "Resultados",
+        })}
+        paginationProps={registerStepEl({
+          content: "Use a paginação para navegar pelos níveis de acesso.",
+          order: 3,
+          title: "Paginação",
+        })}
+        firstActionButtonProps={registerStepEl({
+          content: "Visualize, edite, desative ou reative um nível de acesso nesta lista.",
+          order: 4,
+          title: "Ações",
+        })}
         actionsConfig={[
           {
             type: "show",
@@ -185,6 +215,11 @@ export const Roles = WithAuthGuard(() => {
             type="button"
             onClick={() => navigate("/niveis-de-acesso/cadastrar")}
             className="button-block --solid --btn-safe"
+            {...registerStepEl({
+              content: "Cadastre um novo nível de acesso.",
+              order: 5,
+              title: "Cadastro",
+            })}
           >
             <AddLargeIcon />
             <span>Cadastrar Nível de Acesso</span>

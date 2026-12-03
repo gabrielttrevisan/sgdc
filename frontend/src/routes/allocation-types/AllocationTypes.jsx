@@ -14,6 +14,9 @@ import AllocationTypesService from "../../service/AllocationTypesService";
 import { AllocationTypeFormModal } from "./components/allocation-type-form-modal/AllocationTypeFormModal";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
 import { Can } from "../../components/auth/Can.jsx";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
+import getDataGridTourGuideOptions from "../../hooks/getDataGridTourGuideOptions.js";
 
 import "./AllocationTypes.css";
 
@@ -25,6 +28,11 @@ export const AllocationTypes = WithAuthGuard(() => {
   const modalRef = useRef(null);
   /** @type {import("react").RefObject<import("../../components/form/modal/FormModal").FormModalRef>} */
   const formModalRef = useRef(null);
+  const actionsButtonRef = useRef(null);
+  const { start, registerStepEl } = useTourGuide(
+    "allocation-types",
+    getDataGridTourGuideOptions(actionsButtonRef),
+  );
 
   /** @type {import("../../components/data-grid/DataGrid").DataGridColumn<import("../../service/AllocationTypesService").AllocationType>[]} */
   const columns = [
@@ -125,6 +133,28 @@ export const AllocationTypes = WithAuthGuard(() => {
         keyProp="id"
         sortKeyDefault="name"
         sortTypeDefault="asc"
+        afterLabel={<HelpButton onClick={start} />}
+        actionsButtonRef={actionsButtonRef}
+        searchBoxProps={registerStepEl({
+          content: "Pesquise tipos de alocação pelo nome ou pela descrição.",
+          order: 1,
+          title: "Busca",
+        })}
+        paginationInfoProps={registerStepEl({
+          content: "Confira quantos tipos de alocação estão sendo exibidos e o total cadastrado.",
+          order: 2,
+          title: "Resultados",
+        })}
+        paginationProps={registerStepEl({
+          content: "Use a paginação para navegar pelos tipos de alocação.",
+          order: 3,
+          title: "Paginação",
+        })}
+        firstActionButtonProps={registerStepEl({
+          content: "Visualize, edite ou exclua um tipo de alocação nesta lista.",
+          order: 4,
+          title: "Ações",
+        })}
         actionsConfig={[
           {
             type: "show",
@@ -180,6 +210,11 @@ export const AllocationTypes = WithAuthGuard(() => {
             type="button"
             onClick={() => formModalRef.current?.toggle()}
             className="button-block --solid --btn-safe"
+            {...registerStepEl({
+              content: "Cadastre um novo tipo de alocação.",
+              order: 5,
+              title: "Cadastro",
+            })}
           >
             <AddLargeIcon />
 
