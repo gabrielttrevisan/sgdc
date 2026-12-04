@@ -15,6 +15,9 @@ import { MeasuringUnitFormModal } from "./components/measuring-unit-form-modal/M
 import { useNavigate } from "react-router";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
 import { Can } from "../../components/auth/Can.jsx";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
+import getDataGridTourGuideOptions from "../../hooks/getDataGridTourGuideOptions.js";
 
 import "./MeasuringUnits.css";
 
@@ -26,6 +29,11 @@ export const MeasuringUnits = WithAuthGuard(() => {
   const formModalRef = useRef(null);
 
   const navigate = useNavigate();
+  const actionsButtonRef = useRef(null);
+  const { start, registerStepEl } = useTourGuide(
+    "measuring-units",
+    getDataGridTourGuideOptions(actionsButtonRef),
+  );
 
   /** @type {import("../../components/data-grid/DataGrid").DataGridColumn<import("../../service/MeasuringTypesService").AllocationType>[]} */
   const columns = [
@@ -117,6 +125,28 @@ export const MeasuringUnits = WithAuthGuard(() => {
         keyProp="id"
         sortKeyDefault="name"
         sortTypeDefault="asc"
+        afterLabel={<HelpButton onClick={start} />}
+        actionsButtonRef={actionsButtonRef}
+        searchBoxProps={registerStepEl({
+          content: "Pesquise unidades de medida pelo nome ou símbolo.",
+          order: 1,
+          title: "Busca",
+        })}
+        paginationInfoProps={registerStepEl({
+          content: "Confira quantas unidades estão sendo exibidas e o total cadastrado.",
+          order: 2,
+          title: "Resultados",
+        })}
+        paginationProps={registerStepEl({
+          content: "Use a paginação para navegar pelas unidades de medida.",
+          order: 3,
+          title: "Paginação",
+        })}
+        firstActionButtonProps={registerStepEl({
+          content: "Visualize, edite ou exclua uma unidade de medida nesta lista.",
+          order: 4,
+          title: "Ações",
+        })}
         actionsConfig={[
           {
             type: "show",
@@ -172,6 +202,11 @@ export const MeasuringUnits = WithAuthGuard(() => {
             type="button"
             onClick={() => navigate("/unidades-de-medida/cadastrar")}
             className="button-block --solid --btn-safe"
+            {...registerStepEl({
+              content: "Cadastre uma nova unidade de medida.",
+              order: 5,
+              title: "Cadastro",
+            })}
           >
             <AddLargeIcon />
 

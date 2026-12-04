@@ -10,6 +10,9 @@ import { HandMoneyIcon } from "../../components/icons/HandMoneyIcon.jsx";
 import { useRef } from "react";
 import { LargeCloseIcon } from "../../components/icons/LargeCloseIcon.jsx";
 import { SensitiveModal } from "../../components/sensitive-modal/SensitiveModal.jsx";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
+import getDataGridTourGuideOptions from "../../hooks/getDataGridTourGuideOptions.js";
 
 import "./Bills.css";
 
@@ -37,6 +40,11 @@ export const Bills = WithAuthGuard(function Bills() {
   const navigate = useNavigate();
   const dataGridRef = useRef(null);
   const cancelModalRef = useRef(null);
+  const actionsButtonRef = useRef(null);
+  const { start, registerStepEl } = useTourGuide(
+    "bills",
+    getDataGridTourGuideOptions(actionsButtonRef),
+  );
 
   const columns = [
     {
@@ -95,6 +103,28 @@ export const Bills = WithAuthGuard(function Bills() {
         breakpoint="1200px"
         rowClassName="bill__row"
         ref={dataGridRef}
+        afterLabel={<HelpButton onClick={start} />}
+        actionsButtonRef={actionsButtonRef}
+        searchBoxProps={registerStepEl({
+          content: "Pesquise contas a pagar pela descrição.",
+          order: 1,
+          title: "Busca",
+        })}
+        paginationInfoProps={registerStepEl({
+          content: "Confira quantas contas estão sendo exibidas e o total cadastrado.",
+          order: 2,
+          title: "Resultados",
+        })}
+        paginationProps={registerStepEl({
+          content: "Use a paginação para navegar pelas contas a pagar.",
+          order: 3,
+          title: "Paginação",
+        })}
+        firstActionButtonProps={registerStepEl({
+          content: "Visualize, pague ou cancele uma conta conforme o status.",
+          order: 4,
+          title: "Ações",
+        })}
         actionsConfig={[
           {
             type: "show",
@@ -152,6 +182,11 @@ export const Bills = WithAuthGuard(function Bills() {
             type="button"
             onClick={() => navigate("/contas-a-pagar/lancar")}
             className="button-block --solid --btn-safe"
+            {...registerStepEl({
+              content: "Lance uma nova conta a pagar.",
+              order: 5,
+              title: "Cadastro",
+            })}
           >
             <AddLargeIcon />
 

@@ -13,6 +13,9 @@ import { VisuallyHidden } from "../../components/accessibility/visually-hidden/V
 import Toast from "../../components/toast/ToastStorage";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
 import { Can } from "../../components/auth/Can.jsx";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
+import getDataGridTourGuideOptions from "../../hooks/getDataGridTourGuideOptions.js";
 import VolunteerService from "../../service/VolunteerService";
 import AllocationsService from "../../service/AllocationsService";
 
@@ -22,6 +25,11 @@ export const Volunteers = WithAuthGuard(() => {
 
   /** @type {import("react").RefObject<import("../../components/sensitive-modal/SensitiveModal").SensitiveModalRef>} */
   const modalRef = useRef(null);
+  const actionsButtonRef = useRef(null);
+  const { start, registerStepEl } = useTourGuide(
+    "volunteers",
+    getDataGridTourGuideOptions(actionsButtonRef),
+  );
 
   /** @type {import("../../components/data-grid/DataGrid").DataGridColumn<import("../../service/VolunteerService").Volunteer>[]} */
   const columns = [
@@ -83,6 +91,28 @@ export const Volunteers = WithAuthGuard(() => {
         keyProp="nationalId"
         sortKeyDefault="name"
         sortTypeDefault="asc"
+        afterLabel={<HelpButton onClick={start} />}
+        actionsButtonRef={actionsButtonRef}
+        searchBoxProps={registerStepEl({
+          content: "Pesquise voluntários pelo nome, CPF ou telefone.",
+          order: 1,
+          title: "Busca",
+        })}
+        paginationInfoProps={registerStepEl({
+          content: "Confira quantos voluntários estão sendo exibidos e o total cadastrado.",
+          order: 2,
+          title: "Resultados",
+        })}
+        paginationProps={registerStepEl({
+          content: "Use a paginação para navegar pelos voluntários.",
+          order: 3,
+          title: "Paginação",
+        })}
+        firstActionButtonProps={registerStepEl({
+          content: "Visualize, edite, aloque ou exclua um voluntário nesta lista.",
+          order: 4,
+          title: "Ações",
+        })}
         actionsConfig={[
           {
             type: "show",
@@ -169,6 +199,11 @@ export const Volunteers = WithAuthGuard(() => {
             type="button"
             onClick={() => navigate("/voluntarios/cadastrar")}
             className="button-block --solid --btn-safe"
+            {...registerStepEl({
+              content: "Cadastre um novo voluntário.",
+              order: 5,
+              title: "Cadastro",
+            })}
           >
             <AddLargeIcon />
 

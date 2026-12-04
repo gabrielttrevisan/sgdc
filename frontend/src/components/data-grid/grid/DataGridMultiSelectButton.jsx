@@ -7,6 +7,7 @@ export default function DataGridMultiSelectButton({
   item,
   listId,
   itemId,
+  wrapperProps,
 }) {
   const { toggle, has } = useListStorage(listId);
   const isChecked = has(itemId);
@@ -26,6 +27,7 @@ export default function DataGridMultiSelectButton({
           },
         },
       ]}
+      wrapperProps={wrapperProps}
     />
   );
 }

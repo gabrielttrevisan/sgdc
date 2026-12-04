@@ -7,10 +7,18 @@ import { ShowIcon } from "../../components/icons/ShowIcon.jsx";
 import DonationsService from "../../service/DonationsService.js";
 import formatName from "../../lib/format/name.js";
 import formatDate from "../../lib/format/date.js";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
+import getDataGridTourGuideOptions from "../../hooks/getDataGridTourGuideOptions.js";
 
 export const Donations = WithAuthGuard(function Donations() {
   const navigate = useNavigate();
   const dataGridRef = useRef(null);
+  const actionsButtonRef = useRef(null);
+  const { start, registerStepEl } = useTourGuide(
+    "donations",
+    getDataGridTourGuideOptions(actionsButtonRef),
+  );
 
   const columns = [
     {
@@ -44,6 +52,28 @@ export const Donations = WithAuthGuard(function Donations() {
       pluralName="doações"
       keyProp="id"
       actionsCellClassName="donation__col --actions"
+      afterLabel={<HelpButton onClick={start} />}
+      actionsButtonRef={actionsButtonRef}
+      searchBoxProps={registerStepEl({
+        content: "Pesquise doações pelo nome do beneficiário.",
+        order: 1,
+        title: "Busca",
+      })}
+      paginationInfoProps={registerStepEl({
+        content: "Confira quantas doações estão sendo exibidas e o total cadastrado.",
+        order: 2,
+        title: "Resultados",
+      })}
+      paginationProps={registerStepEl({
+        content: "Use a paginação para navegar pelas doações.",
+        order: 3,
+        title: "Paginação",
+      })}
+      firstActionButtonProps={registerStepEl({
+        content: "Abra os detalhes de uma doação.",
+        order: 4,
+        title: "Ação",
+      })}
       actionsConfig={[
         {
           type: "show",

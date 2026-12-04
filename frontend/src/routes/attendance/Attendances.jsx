@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { useNavigate } from "react-router";
 import { DataGrid } from "../../components/data-grid/DataGrid";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
@@ -9,6 +10,9 @@ import { AddLargeIcon } from "../../components/icons/AddLargeIcon";
 import { VisuallyHidden } from "../../components/accessibility/visually-hidden/VisuallyHidden";
 import AttendanceService from "../../service/AttendanceService.js";
 import formatName from "../../lib/format/name.js";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
+import getDataGridTourGuideOptions from "../../hooks/getDataGridTourGuideOptions.js";
 
 const DETAILS_MAX_LENGTH = 48;
 
@@ -20,6 +24,11 @@ const ATTENDANCE_STATUS_LABELS = {
 
 export const Attendances = WithAuthGuard(function Attendances() {
   const navigate = useNavigate();
+  const actionsButtonRef = useRef(null);
+  const { start, registerStepEl } = useTourGuide(
+    "attendances",
+    getDataGridTourGuideOptions(actionsButtonRef),
+  );
 
   const columns = [
     {
@@ -72,6 +81,28 @@ export const Attendances = WithAuthGuard(function Attendances() {
       keyProp="id"
       rowClassName="attendance__row"
       actionsCellClassName="attendance__col --actions"
+      afterLabel={<HelpButton onClick={start} />}
+      actionsButtonRef={actionsButtonRef}
+      searchBoxProps={registerStepEl({
+        content: "Pesquise atendimentos pelos dados do beneficiário ou pelos detalhes.",
+        order: 1,
+        title: "Busca",
+      })}
+      paginationInfoProps={registerStepEl({
+        content: "Confira quantos atendimentos estão sendo exibidos e o total cadastrado.",
+        order: 2,
+        title: "Resultados",
+      })}
+      paginationProps={registerStepEl({
+        content: "Use a paginação para navegar pelos atendimentos.",
+        order: 3,
+        title: "Paginação",
+      })}
+      firstActionButtonProps={registerStepEl({
+        content: "Visualize, edite ou cancele um atendimento nesta lista.",
+        order: 4,
+        title: "Ações",
+      })}
       actionsConfig={[
         {
           type: "show",
@@ -120,6 +151,11 @@ export const Attendances = WithAuthGuard(function Attendances() {
           type="button"
           onClick={() => navigate("/familias")}
           className="button-block --solid --btn-safe"
+          {...registerStepEl({
+            content: "Inicie o registro de atendimento a partir de uma família.",
+            order: 5,
+            title: "Novo atendimento",
+          })}
         >
           <AddLargeIcon />
           <span>Registrar atendimento</span>

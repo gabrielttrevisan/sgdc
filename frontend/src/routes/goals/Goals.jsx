@@ -10,10 +10,18 @@ import GoalsService from "../../service/GoalsService";
 
 import "./Goals.css";
 import formatDate from "../../lib/format/date.js";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
+import getDataGridTourGuideOptions from "../../hooks/getDataGridTourGuideOptions.js";
 
 export const Goals = WithAuthGuard(() => {
   const navigate = useNavigate();
   const dataGridRef = useRef(null);
+  const actionsButtonRef = useRef(null);
+  const { start, registerStepEl } = useTourGuide(
+    "goals",
+    getDataGridTourGuideOptions(actionsButtonRef),
+  );
 
   /** @type {import("../../components/data-grid/DataGrid").DataGridColumn<import("../../service/GoalsService").Goal>[]} */
   const columns = [
@@ -71,6 +79,28 @@ export const Goals = WithAuthGuard(() => {
       actionsCellClassName="goal__col --actions"
       keyProp="id"
       searchBoxPlaceholder="Buscar por nome ou descrição..."
+      afterLabel={<HelpButton onClick={start} />}
+      actionsButtonRef={actionsButtonRef}
+      searchBoxProps={registerStepEl({
+        content: "Pesquise metas pelo nome ou pela descrição.",
+        order: 1,
+        title: "Busca",
+      })}
+      paginationInfoProps={registerStepEl({
+        content: "Confira quantas metas estão sendo exibidas e o total cadastrado.",
+        order: 2,
+        title: "Resultados",
+      })}
+      paginationProps={registerStepEl({
+        content: "Use a paginação para navegar pelas metas.",
+        order: 3,
+        title: "Paginação",
+      })}
+      firstActionButtonProps={registerStepEl({
+        content: "Abra os detalhes de uma meta.",
+        order: 4,
+        title: "Ação",
+      })}
       actionsConfig={[
         {
           type: "show",
@@ -91,6 +121,11 @@ export const Goals = WithAuthGuard(() => {
           type="button"
           onClick={() => navigate("/metas/cadastrar")}
           className="button-block --solid --btn-safe"
+          {...registerStepEl({
+            content: "Cadastre uma nova meta.",
+            order: 5,
+            title: "Cadastro",
+          })}
         >
           <AddLargeIcon />
           <span>Cadastrar Meta</span>

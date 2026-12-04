@@ -13,6 +13,9 @@ import { AtoZIconDesc } from "../../components/icons/AtoZIconDesc";
 import FamiliesService from "../../service/FamiliesService";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
 import { Can } from "../../components/auth/Can.jsx";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
+import getDataGridTourGuideOptions from "../../hooks/getDataGridTourGuideOptions.js";
 import { useNavigate } from "react-router";
 
 import "./Families.css";
@@ -22,6 +25,11 @@ export const Families = WithAuthGuard(() => {
   const dataGridRef = useRef(null);
   /** @type {import("react").RefObject<import("../../components/sensitive-modal/SensitiveModal").SensitiveModalRef>} */
   const modalRef = useRef(null);
+  const actionsButtonRef = useRef(null);
+  const { start, registerStepEl } = useTourGuide(
+    "families",
+    getDataGridTourGuideOptions(actionsButtonRef),
+  );
   /** @type {import("../../components/data-grid/DataGrid").DataGridColumn<import("../../service/FamiliesService").Family>[]} */
   const columns = [
     {
@@ -98,6 +106,28 @@ export const Families = WithAuthGuard(() => {
         keyProp="id"
         sortKeyDefault="name"
         sortTypeDefault="asc"
+        afterLabel={<HelpButton onClick={start} />}
+        actionsButtonRef={actionsButtonRef}
+        searchBoxProps={registerStepEl({
+          content: "Pesquise famílias pelo nome ou pelos dados dos membros.",
+          order: 1,
+          title: "Busca",
+        })}
+        paginationInfoProps={registerStepEl({
+          content: "Confira quantas famílias estão sendo exibidas e o total cadastrado.",
+          order: 2,
+          title: "Resultados",
+        })}
+        paginationProps={registerStepEl({
+          content: "Use a paginação para navegar pelas famílias.",
+          order: 3,
+          title: "Paginação",
+        })}
+        firstActionButtonProps={registerStepEl({
+          content: "Visualize, edite, atenda ou exclua uma família nesta lista.",
+          order: 4,
+          title: "Ações",
+        })}
         actionsConfig={[
           {
             type: "show",
@@ -185,6 +215,11 @@ export const Families = WithAuthGuard(() => {
             type="button"
             onClick={() => navigate("/familias/cadastrar")}
             className="button-block --solid --btn-safe"
+            {...registerStepEl({
+              content: "Cadastre uma nova família.",
+              order: 5,
+              title: "Cadastro",
+            })}
           >
             <AddLargeIcon />
 

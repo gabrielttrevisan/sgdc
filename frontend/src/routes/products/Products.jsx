@@ -15,6 +15,9 @@ import { Can } from "../../components/auth/Can.jsx";
 import ProductsService from "../../service/ProductsService";
 import { SnowIcon } from "../../components/icons/SnowIcon.jsx";
 import { ProductBadge } from "./components/ProductBadge.jsx";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
+import getDataGridTourGuideOptions from "../../hooks/getDataGridTourGuideOptions.js";
 
 import "./css/products.css";
 
@@ -22,6 +25,11 @@ export default WithAuthGuard(function Products() {
   const navigate = useNavigate();
   const dataGridRef = useRef(null);
   const deleteModalRef = useRef(null);
+  const actionsButtonRef = useRef(null);
+  const { start, registerStepEl } = useTourGuide(
+    "products",
+    getDataGridTourGuideOptions(actionsButtonRef),
+  );
 
   const columns = [
     {
@@ -94,6 +102,28 @@ export default WithAuthGuard(function Products() {
         sortKeyDefault="name"
         sortTypeDefault="asc"
         searchBoxPlaceholder="Buscar produtos..."
+        afterLabel={<HelpButton onClick={start} />}
+        actionsButtonRef={actionsButtonRef}
+        searchBoxProps={registerStepEl({
+          content: "Pesquise produtos pelo nome.",
+          order: 1,
+          title: "Busca",
+        })}
+        paginationInfoProps={registerStepEl({
+          content: "Confira quantos produtos estão sendo exibidos e o total cadastrado.",
+          order: 2,
+          title: "Resultados",
+        })}
+        paginationProps={registerStepEl({
+          content: "Use a paginação para navegar pelos produtos.",
+          order: 3,
+          title: "Paginação",
+        })}
+        firstActionButtonProps={registerStepEl({
+          content: "Visualize, edite ou exclua um produto nesta lista.",
+          order: 4,
+          title: "Ações",
+        })}
         actionsConfig={[
           {
             type: "show",
@@ -142,6 +172,11 @@ export default WithAuthGuard(function Products() {
             type="button"
             onClick={() => navigate("/produtos/cadastrar")}
             className="button-block --solid --btn-safe"
+            {...registerStepEl({
+              content: "Cadastre um novo produto.",
+              order: 5,
+              title: "Cadastro",
+            })}
           >
             <AddLargeIcon />
             <span>Cadastrar Produto</span>
