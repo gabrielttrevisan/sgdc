@@ -97,7 +97,7 @@ class BeneficiariesService extends Service {
         ...beneficiary,
         phone: unmaskDigits(phone),
         nationalId: unmaskDigits(nationalId),
-        ...(complement === "" ? {} : { complement }),
+        complement: complement ?? "",
       });
 
       return response;

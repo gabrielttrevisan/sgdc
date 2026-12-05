@@ -1,4 +1,5 @@
 import { censorCPF } from "../lib/utils/censorCPF.js";
+import isNil from "../lib/utils/isNil.js";
 import sql from "./core/sql.js";
 
 /**
@@ -76,7 +77,9 @@ export default class BeneficiaryModel {
         const beneficiary = {
           id: datum.ID,
           name: datum.FULL_NAME,
-          nationalId: censorCPF(datum.NATIONAL_ID),
+          nationalId: datum.NATIONAL_ID
+            ? censorCPF(datum.NATIONAL_ID)
+            : "Não Informado",
           hasOpenRequest: datum.HAS_OPEN_REQUEST ? "sim" : "não",
         };
 
@@ -291,15 +294,26 @@ export default class BeneficiaryModel {
     city,
   }) {
     try {
+      const optionalValue = (value) =>
+        typeof value === "string" && value.trim().length === 0
+          ? null
+          : (value ?? null);
+
       const created = await sql.exec`
           INSERT INTO BENEFICIARIES (
             FULL_NAME, GENDER, NATIONAL_ID,
             PHONE, STREET, HOUSE_NUMBER, COMPLEMENT,
             NEIGHBORHOOD, CITY_ID
           ) VALUES (
-            ${name}, ${gender}, ${nationalId},
-            ${phone}, ${street}, ${number}, ${complement},
-            ${neighborhood}, ${city}
+            ${name},
+            ${optionalValue(gender) ?? "o"},
+            ${optionalValue(nationalId)},
+            ${optionalValue(phone)},
+            ${optionalValue(street)},
+            ${optionalValue(number)},
+            ${optionalValue(complement)},
+            ${optionalValue(neighborhood)},
+            ${optionalValue(city) ?? 1}
           )
         `.run();
 
@@ -329,21 +343,23 @@ export default class BeneficiaryModel {
     city,
   }) {
     try {
-      const updateName = name ? sql`FULL_NAME = ${name}` : sql.empty;
-      const updateGender = gender ? sql`GENDER = ${gender}` : sql.empty;
-      const updateNationalId = nationalId
+      const updateName = !isNil(name) ? sql`FULL_NAME = ${name}` : sql.empty;
+      const updateGender = !isNil(gender) ? sql`GENDER = ${gender}` : sql.empty;
+      const updateNationalId = !isNil(nationalId)
         ? sql`NATIONAL_ID = ${nationalId}`
         : sql.empty;
-      const updatePhone = phone ? sql`PHONE = ${phone}` : sql.empty;
-      const updateStreet = street ? sql`STREET = ${street}` : sql.empty;
-      const updateNumber = number ? sql`HOUSE_NUMBER = ${number}` : sql.empty;
-      const updateComplement = complement
+      const updatePhone = !isNil(phone) ? sql`PHONE = ${phone}` : sql.empty;
+      const updateStreet = !isNil(street) ? sql`STREET = ${street}` : sql.empty;
+      const updateNumber = !isNil(number)
+        ? sql`HOUSE_NUMBER = ${number}`
+        : sql.empty;
+      const updateComplement = !isNil(complement)
         ? sql`COMPLEMENT = ${complement}`
         : sql.empty;
-      const updateNeighborhood = neighborhood
+      const updateNeighborhood = !isNil(neighborhood)
         ? sql`NEIGHBORHOOD = ${neighborhood}`
         : sql.empty;
-      const updateCity = city ? sql`CITY_ID = ${city}` : sql.empty;
+      const updateCity = !isNil(city) ? sql`CITY_ID = ${city}` : sql.empty;
 
       const updateStatements = sql.join(
         ", ",

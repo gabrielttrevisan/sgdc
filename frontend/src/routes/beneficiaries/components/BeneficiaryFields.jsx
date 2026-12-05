@@ -27,7 +27,6 @@ export function BeneficiaryFields({ readOnly = false }) {
       <SelectField
         name="gender"
         id="gender"
-        required={!readOnly}
         label="Sexo"
         disabled={readOnly}
         options={[
@@ -40,7 +39,6 @@ export function BeneficiaryFields({ readOnly = false }) {
 
       <InputField
         name="nationalId"
-        required={!readOnly}
         id="nationalId"
         label="CPF"
         readOnly={readOnly}
@@ -64,6 +62,7 @@ export function BeneficiaryFields({ readOnly = false }) {
           const trimmed = unmaskDigits(value);
           const message = "CPF inválido";
 
+          if (!trimmed.length) return true;
           if (trimmed.length < 11) return message;
 
           return isNationalIdValid(trimmed) || message;
@@ -72,7 +71,6 @@ export function BeneficiaryFields({ readOnly = false }) {
 
       <InputField
         name="phone"
-        required={!readOnly}
         id="phone"
         label="Telefone"
         readOnly={readOnly}
@@ -94,6 +92,7 @@ export function BeneficiaryFields({ readOnly = false }) {
         validate={(value) => {
           const trimmed = unmaskDigits(value);
 
+          if (!trimmed.length) return true;
           if (trimmed.length < 10) return "Telefone inválido";
 
           return true;
@@ -102,13 +101,13 @@ export function BeneficiaryFields({ readOnly = false }) {
 
       <InputField
         name="street"
-        required={!readOnly}
         id="street"
         label="Logradouro"
         readOnly={readOnly}
         validate={(value) => {
           const trimmed = value.trim();
 
+          if (!trimmed.length) return true;
           if (trimmed.length < 4) return "Logradouro muito curto";
           if (trimmed.length > 140) return "Logradouro muito longo";
 
@@ -118,13 +117,11 @@ export function BeneficiaryFields({ readOnly = false }) {
 
       <InputField
         name="number"
-        required={!readOnly}
         id="number"
         label="Número"
         readOnly={readOnly}
         inputMode="numeric"
         variant="half-left"
-        validate={(value) => (value.trim().length ? true : "Número inválido")}
       />
 
       <InputField
@@ -137,14 +134,10 @@ export function BeneficiaryFields({ readOnly = false }) {
 
       <InputField
         name="neighborhood"
-        required={!readOnly}
         id="neighborhood"
         label="Bairro"
         readOnly={readOnly}
         variant="half-left"
-        validate={(value) =>
-          value.trim().length ? true : "Bairro inválido"
-        }
       />
 
       <CitiesSelectInput readOnly={readOnly} />

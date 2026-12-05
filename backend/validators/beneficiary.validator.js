@@ -1,3 +1,5 @@
+import COMMON_RULES_VALIDATION_CALLBACKS from "../middlewares/validator/common.js";
+
 /** @type {import("../middlewares/validator/validator.js").ValidationRule[]} */
 export const CREATE_BENEFICIARY_RULES = [
   {
@@ -17,7 +19,10 @@ export const CREATE_BENEFICIARY_RULES = [
   },
   {
     property: "gender",
+    required: false,
     validate: (value) => {
+      if (typeof value === "string" && value.trim().length === 0) return true;
+
       const message = "Sexo inválido";
 
       if (typeof value !== "string" || value.trim().length === 0)
@@ -32,15 +37,28 @@ export const CREATE_BENEFICIARY_RULES = [
   },
   {
     property: "nationalId",
-    validator: "nationalId",
+    required: false,
+    validate: (value) => {
+      if (typeof value === "string" && value.trim().length === 0) return true;
+
+      return COMMON_RULES_VALIDATION_CALLBACKS.nationalId(value);
+    },
   },
   {
     property: "phone",
-    validator: "phone",
+    required: false,
+    validate: (value) => {
+      if (typeof value === "string" && value.trim().length === 0) return true;
+
+      return COMMON_RULES_VALIDATION_CALLBACKS.phone(value);
+    },
   },
   {
     property: "street",
+    required: false,
     validate: (value) => {
+      if (typeof value === "string" && value.trim().length === 0) return true;
+
       if (typeof value !== "string") return "Logradouro não fornecido";
 
       const trimmed = value.trim();
@@ -53,7 +71,10 @@ export const CREATE_BENEFICIARY_RULES = [
   },
   {
     property: "number",
+    required: false,
     validate: (value) => {
+      if (typeof value === "string" && value.trim().length === 0) return true;
+
       if (typeof value !== "string") return "Número não fornecido";
 
       const trimmed = value.trim();
@@ -65,36 +86,29 @@ export const CREATE_BENEFICIARY_RULES = [
   },
   {
     property: "complement",
-    validate: (value) => {
-      if (typeof value === "string") {
-        const trimmed = value.trim();
-
-        if (!trimmed.length) return "Complemento inválido";
-
-        return true;
-      }
-
-      return true;
-    },
     required: false,
   },
   {
     property: "neighborhood",
+    required: false,
     validate: (value) => {
+      if (typeof value === "string" && value.trim().length === 0) return true;
+
       const message = "Bairro inválido ou não fornecido";
 
       if (typeof value !== "string") return message;
-
-      const trimmed = value.trim();
-
-      if (!trimmed.length) return message;
 
       return true;
     },
   },
   {
     property: "city",
-    validator: "numericId",
+    required: false,
+    validate: (value) => {
+      if (typeof value === "string" && value.trim().length === 0) return true;
+
+      return COMMON_RULES_VALIDATION_CALLBACKS.numericId(value);
+    },
     validatorErrorMessage: "Cidade inválido ou não fornecido",
   },
 ];
