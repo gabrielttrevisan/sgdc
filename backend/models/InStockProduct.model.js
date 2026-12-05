@@ -225,8 +225,10 @@ export default class InStockProductModel {
       const likeQuery = `%${query ?? ""}%`;
       const whereClause = query
         ? sql`WHERE P.NAME LIKE ${likeQuery}
-            AND ISP.COUNT > 0 AND IR.STORED_COUNT > 0`
-        : sql`WHERE ISP.COUNT > 0 AND IR.STORED_COUNT > 0`;
+            AND ISP.COUNT > 0 AND IR.STORED_COUNT > 0
+            AND DATE(ISP.EXPIRES_AT) >= CURDATE()`
+        : sql`WHERE ISP.COUNT > 0 AND IR.STORED_COUNT > 0
+            AND DATE(ISP.EXPIRES_AT) >= CURDATE()`;
       const limitClause = sql`LIMIT ${perPage} OFFSET ${(page - 1) * perPage}`;
       const [data, [{ TOTAL: total }]] = await Promise.all([
         sql.query`
