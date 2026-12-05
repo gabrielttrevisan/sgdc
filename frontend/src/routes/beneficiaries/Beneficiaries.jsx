@@ -107,7 +107,7 @@ export const Beneficiaries = WithAuthGuard(() => {
         pluralName="beneficiários"
         rowClassName="beneficiary__row"
         actionsCellClassName="beneficiary__col --actions"
-        keyProp="nationalId"
+        keyProp="id"
         sortKeyDefault="name"
         sortTypeDefault="asc"
         afterLabel={<HelpButton onClick={start} />}

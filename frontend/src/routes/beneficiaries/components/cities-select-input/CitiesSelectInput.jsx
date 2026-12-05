@@ -49,7 +49,6 @@ export function CitiesSelectInput({ readOnly = false }) {
       <SelectField
         name="state"
         id="state"
-        required
         label="Estado"
         options={[{ label: "São Paulo", value: "sp" }]}
         variant="half-left"
@@ -62,7 +61,6 @@ export function CitiesSelectInput({ readOnly = false }) {
       <SelectField
         name="city"
         id="city"
-        required
         label="Cidade"
         options={cities.options}
         variant="half-right"

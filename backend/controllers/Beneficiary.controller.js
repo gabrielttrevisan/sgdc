@@ -177,7 +177,7 @@ export default class BeneficiaryController {
       phone,
       street,
       number,
-      complement = "",
+      complement,
       neighborhood,
       city,
     } = req.body;

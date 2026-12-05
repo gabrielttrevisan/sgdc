@@ -1,6 +1,7 @@
 import { unmaskDigits } from "../lib/functions/unmask";
 import CachedAPIClient from "../lib/client/CachedAPIClient";
 import { Service } from "./Service";
+import isNil from "../lib/functions/isNil";
 
 class BeneficiariesService extends Service {
   #client = new CachedAPIClient();
@@ -95,9 +96,9 @@ class BeneficiariesService extends Service {
     try {
       const response = await this.#client.patch(`beneficiaries/${id}`, {
         ...beneficiary,
-        phone: unmaskDigits(phone),
-        nationalId: unmaskDigits(nationalId),
-        ...(complement === "" ? {} : { complement }),
+        phone: isNil(phone) ? phone : unmaskDigits(phone),
+        nationalId: isNil(nationalId) ? nationalId : unmaskDigits(nationalId),
+        complement,
       });
 
       return response;
