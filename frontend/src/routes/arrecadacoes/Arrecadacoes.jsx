@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { SearchIcon } from "../../components/icons/SearchIcon";
+import InStockProductsService from "../../service/InStockProductsService.js";
 import { authStore } from "../../store/Auth.store";
 
 import "./Arrecadacoes.css";
@@ -223,6 +224,7 @@ export function Arrecadacoes() {
         }),
       });
 
+      InStockProductsService.invalidate();
       setMensagem(result?.message || "Arrecadação lançada com sucesso!");
       setDoadorId("");
       setItens([]);
