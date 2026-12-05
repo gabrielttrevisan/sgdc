@@ -66,6 +66,7 @@ import "./DataGrid.css";
  * @prop {string} [actionsCellClassName]
  * @prop {import("react").ReactNode} [children]
  * @prop {string} [searchBoxPlaceholder]
+ * @prop {import("react").InputHTMLAttributes<HTMLInputElement>} [searchBoxProps]
  * @prop {keyof T|(item: T) => string} keyProp
  * @prop {keyof T} [sortKeyDefault]
  * @prop {string} [sortTypeDefault]
@@ -73,6 +74,11 @@ import "./DataGrid.css";
  * @prop {string} [matchMedia]
  * @prop {string} [selectLabel]
  * @prop {string} listId
+ * @prop {import("react").ReactNode} [afterLabel]
+ * @prop {import("react").HTMLProps<"div">} [paginationInfoProps]
+ * @prop {import("react").HTMLProps<"nav">} [paginationProps]
+ * @prop {import("react").HTMLProps<"div">} [firstActionButtonProps]
+ * @prop {import("react").RefObject<{ open: VoidFunction, close: VoidFunction }>} [actionsButtonRef]
  */
 
 /**
@@ -91,12 +97,18 @@ export function DataGridMultiSelect({
   rowClassName = "",
   children,
   searchBoxPlaceholder,
+  searchBoxProps,
   keyProp,
   sortKeyDefault,
   sortTypeDefault,
   breakpoint,
   matchMedia,
   listId,
+  afterLabel,
+  paginationInfoProps,
+  paginationProps,
+  firstActionButtonProps,
+  actionsButtonRef,
 }) {
   /** @type {[import("../../global").AsyncPageData<T>, import("react").Dispatch<import("react").SetStateAction<import("../../global").AsyncPageData<T>>>]} */
   const [page, setPage] = useState({
@@ -179,12 +191,19 @@ export function DataGridMultiSelect({
     <IsDataGridMobileProvider breakpoint={breakpoint} matchMedia={matchMedia}>
       <section className="data-grid">
         <DataGridHeader>
-          <h2 className="data-grid__title" id={`data-grid-title-${pluralName}`}>
-            {title ?? pluralName}
-          </h2>
+          <div className="data-grid__header-title">
+            <h2
+              className="data-grid__title"
+              id={`data-grid-title-${pluralName}`}
+            >
+              {title ?? pluralName}
+            </h2>
+            {afterLabel}
+          </div>
 
-          <DataGridHeaderActions>
+          <DataGridHeaderActions ref={actionsButtonRef}>
             <SearchBox
+              {...searchBoxProps}
               onSearch={(query) =>
                 getPage(1, page.sortKey, query, page.sortType)
               }
@@ -283,7 +302,7 @@ export function DataGridMultiSelect({
                 </DataGridEmptyMessage>
               )}
 
-              {page.items.map((item) => {
+              {page.items.map((item, index) => {
                 const key =
                   typeof keyProp === "function" ? keyProp(item) : item[keyProp];
 
@@ -299,6 +318,7 @@ export function DataGridMultiSelect({
                       item={item}
                       itemId={key}
                       listId={listId}
+                      wrapperProps={index === 0 ? firstActionButtonProps : undefined}
                     />
 
                     {columns.map((column) => (
@@ -324,6 +344,7 @@ export function DataGridMultiSelect({
             pluralName={pluralName}
             singularName={singularName}
             className="data-grid__pagination-info"
+            {...paginationInfoProps}
           />
 
           <PaginationLinks
@@ -334,6 +355,7 @@ export function DataGridMultiSelect({
             totalPages={page.totalPages}
             className="data-grid__pagination-links"
             buttonClassName="data-grid__pagination-link"
+            {...paginationProps}
           />
         </div>
       </section>

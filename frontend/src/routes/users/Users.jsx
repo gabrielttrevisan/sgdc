@@ -9,6 +9,9 @@ import { VisuallyHidden } from "../../components/accessibility/visually-hidden/V
 import Toast from "../../components/toast/ToastStorage.js";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
 import { Can } from "../../components/auth/Can.jsx";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
+import getDataGridTourGuideOptions from "../../hooks/getDataGridTourGuideOptions.js";
 import UsersService from "../../service/UsersService.js";
 import { AtoZIconDesc } from "../../components/icons/AtoZIconDesc.jsx";
 import { UserForbidIcon } from "../../components/icons/UserForbidIcon.jsx";
@@ -22,6 +25,11 @@ export const Users = WithAuthGuard(() => {
   /** @type {import("react").RefObject<import("../../components/sensitive-modal/SensitiveModal.jsx").SensitiveModalRef>} */
   const modalRef = useRef(null);
   const navigate = useNavigate();
+  const actionsButtonRef = useRef(null);
+  const { start, registerStepEl } = useTourGuide(
+    "users",
+    getDataGridTourGuideOptions(actionsButtonRef),
+  );
 
   const handleCreate = () => navigate("/usuarios/cadastrar");
 
@@ -100,6 +108,28 @@ export const Users = WithAuthGuard(() => {
         keyProp="id"
         sortKeyDefault="name"
         sortTypeDefault="asc"
+        afterLabel={<HelpButton onClick={start} />}
+        actionsButtonRef={actionsButtonRef}
+        searchBoxProps={registerStepEl({
+          content: "Pesquise usuários pelo nome ou pelo nome de usuário.",
+          order: 1,
+          title: "Busca",
+        })}
+        paginationInfoProps={registerStepEl({
+          content: "Confira quantos usuários estão sendo exibidos e o total cadastrado.",
+          order: 2,
+          title: "Resultados",
+        })}
+        paginationProps={registerStepEl({
+          content: "Use a paginação para navegar pelos usuários.",
+          order: 3,
+          title: "Paginação",
+        })}
+        firstActionButtonProps={registerStepEl({
+          content: "Visualize, edite, desative ou reative um usuário nesta lista.",
+          order: 4,
+          title: "Ações",
+        })}
         actionsConfig={[
           {
             type: "show",
@@ -178,6 +208,11 @@ export const Users = WithAuthGuard(() => {
             type="button"
             onClick={handleCreate}
             className="button-block --solid --btn-safe"
+            {...registerStepEl({
+              content: "Cadastre um novo usuário.",
+              order: 5,
+              title: "Cadastro",
+            })}
           >
             <AddLargeIcon />
 

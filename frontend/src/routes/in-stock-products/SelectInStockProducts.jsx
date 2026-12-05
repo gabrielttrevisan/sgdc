@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc";
 import { DataGridMultiSelect } from "../../components/data-grid/DataGridMultiSelect";
@@ -7,6 +8,9 @@ import { AtoZIconAsc } from "../../components/icons/AtoZIconAsc";
 import { VisuallyHidden } from "../../components/accessibility/visually-hidden/VisuallyHidden";
 import { AddLargeIcon } from "../../components/icons/AddLargeIcon";
 import getSafeListId from "../../store/list/getSafeListId";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
+import getDataGridTourGuideOptions from "../../hooks/getDataGridTourGuideOptions.js";
 
 const InStockBatchesService = {
   list: (query) => InStockProductsService.listBatches(query),
@@ -17,6 +21,11 @@ export const SelectInStockProducts = WithAuthGuard(function SelectInStockProduct
   const navigate = useNavigate();
   const listId = getSafeListId(state?.listId);
   const isDiscardSelection = state?.selectionType === "discard";
+  const actionsButtonRef = useRef(null);
+  const { start, registerStepEl } = useTourGuide(
+    "select-in-stock-products",
+    getDataGridTourGuideOptions(actionsButtonRef, 4),
+  );
 
   if (!listId || !state?.from) return <></>;
 
@@ -74,6 +83,28 @@ export const SelectInStockProducts = WithAuthGuard(function SelectInStockProduct
           ? "Selecionar produtos danificados"
           : "Selecionar produtos para doação"
       }
+      afterLabel={<HelpButton onClick={start} />}
+      actionsButtonRef={actionsButtonRef}
+      searchBoxProps={registerStepEl({
+        content: "Pesquise produtos em estoque pelo nome.",
+        order: 1,
+        title: "Busca",
+      })}
+      paginationInfoProps={registerStepEl({
+        content: "Confira quantos produtos estão sendo exibidos e o total disponível.",
+        order: 2,
+        title: "Resultados",
+      })}
+      paginationProps={registerStepEl({
+        content: "Use a paginação para navegar pelos produtos em estoque.",
+        order: 3,
+        title: "Paginação",
+      })}
+      firstActionButtonProps={registerStepEl({
+        content: "Marque os lotes de produtos que deseja selecionar.",
+        order: 4,
+        title: "Seleção",
+      })}
     >
       <button
         type="button"
@@ -83,6 +114,13 @@ export const SelectInStockProducts = WithAuthGuard(function SelectInStockProduct
           navigate(state.from, { state: returnState });
         }}
         className="button-block --solid --primary"
+        {...registerStepEl({
+          content: isDiscardSelection
+            ? "Confirme a seleção dos produtos danificados."
+            : "Confirme a seleção dos produtos para doação.",
+          order: 5,
+          title: "Confirmar seleção",
+        })}
       >
         <AddLargeIcon />
         <span>Selecionar</span>

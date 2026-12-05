@@ -13,6 +13,9 @@ import { VisuallyHidden } from "../../components/accessibility/visually-hidden/V
 import Toast from "../../components/toast/ToastStorage";
 import { WithAuthGuard } from "../../components/auth/WithAuthGuard.hoc.jsx";
 import { Can } from "../../components/auth/Can.jsx";
+import HelpButton from "../../components/help-button/HelpButton.jsx";
+import useTourGuide from "../../hooks/useTourGuide.js";
+import getDataGridTourGuideOptions from "../../hooks/getDataGridTourGuideOptions.js";
 import BeneficiariesService from "../../service/BeneficiariesService";
 import { AtoZIconDesc } from "../../components/icons/AtoZIconDesc";
 
@@ -23,6 +26,11 @@ export const Beneficiaries = WithAuthGuard(() => {
   const dataGridRef = useRef(null);
   /** @type {import("react").RefObject<import("../../components/sensitive-modal/SensitiveModal").SensitiveModalRef>} */
   const modalRef = useRef(null);
+  const actionsButtonRef = useRef(null);
+  const { start, registerStepEl } = useTourGuide(
+    "beneficiaries",
+    getDataGridTourGuideOptions(actionsButtonRef),
+  );
 
   /** @type {import("../../components/data-grid/DataGrid").DataGridColumn<import("../../service/BeneficiariesService").Beneficiary>[]} */
   const columns = [
@@ -102,6 +110,28 @@ export const Beneficiaries = WithAuthGuard(() => {
         keyProp="nationalId"
         sortKeyDefault="name"
         sortTypeDefault="asc"
+        afterLabel={<HelpButton onClick={start} />}
+        actionsButtonRef={actionsButtonRef}
+        searchBoxProps={registerStepEl({
+          content: "Pesquise beneficiários pelo nome ou CPF.",
+          order: 1,
+          title: "Busca",
+        })}
+        paginationInfoProps={registerStepEl({
+          content: "Confira quantos beneficiários estão sendo exibidos e o total cadastrado.",
+          order: 2,
+          title: "Resultados",
+        })}
+        paginationProps={registerStepEl({
+          content: "Use a paginação para navegar pelos beneficiários.",
+          order: 3,
+          title: "Paginação",
+        })}
+        firstActionButtonProps={registerStepEl({
+          content: "Visualize, edite, doe ou exclua um beneficiário nesta lista.",
+          order: 4,
+          title: "Ações",
+        })}
         actionsConfig={[
           {
             type: "show",
@@ -169,6 +199,11 @@ export const Beneficiaries = WithAuthGuard(() => {
             type="button"
             onClick={() => navigate("/beneficiarios/cadastrar")}
             className="button-block --solid --btn-safe"
+            {...registerStepEl({
+              content: "Cadastre um novo beneficiário.",
+              order: 5,
+              title: "Cadastro",
+            })}
           >
             <AddLargeIcon />
 
