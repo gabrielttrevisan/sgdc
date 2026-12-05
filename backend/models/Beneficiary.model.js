@@ -1,5 +1,5 @@
 import { censorCPF } from "../lib/utils/censorCPF.js";
-import isNil from "../lib/utils/isNil.js";
+import nullableValue from "../lib/utils/nullableValue.js";
 import sql from "./core/sql.js";
 
 /**
@@ -343,23 +343,36 @@ export default class BeneficiaryModel {
     city,
   }) {
     try {
-      const updateName = !isNil(name) ? sql`FULL_NAME = ${name}` : sql.empty;
-      const updateGender = !isNil(gender) ? sql`GENDER = ${gender}` : sql.empty;
-      const updateNationalId = !isNil(nationalId)
-        ? sql`NATIONAL_ID = ${nationalId}`
-        : sql.empty;
-      const updatePhone = !isNil(phone) ? sql`PHONE = ${phone}` : sql.empty;
-      const updateStreet = !isNil(street) ? sql`STREET = ${street}` : sql.empty;
-      const updateNumber = !isNil(number)
-        ? sql`HOUSE_NUMBER = ${number}`
-        : sql.empty;
-      const updateComplement = !isNil(complement)
-        ? sql`COMPLEMENT = ${complement}`
-        : sql.empty;
-      const updateNeighborhood = !isNil(neighborhood)
-        ? sql`NEIGHBORHOOD = ${neighborhood}`
-        : sql.empty;
-      const updateCity = !isNil(city) ? sql`CITY_ID = ${city}` : sql.empty;
+      const updateName =
+        name !== undefined ? sql`FULL_NAME = ${name}` : sql.empty;
+      const updateGender =
+        gender !== undefined
+          ? sql`GENDER = ${nullableValue(gender)}`
+          : sql.empty;
+      const updateNationalId =
+        nationalId !== undefined
+          ? sql`NATIONAL_ID = ${nullableValue(nationalId)}`
+          : sql.empty;
+      const updatePhone =
+        phone !== undefined ? sql`PHONE = ${nullableValue(phone)}` : sql.empty;
+      const updateStreet =
+        street !== undefined
+          ? sql`STREET = ${nullableValue(street)}`
+          : sql.empty;
+      const updateNumber =
+        number !== undefined
+          ? sql`HOUSE_NUMBER = ${nullableValue(number)}`
+          : sql.empty;
+      const updateComplement =
+        complement !== undefined
+          ? sql`COMPLEMENT = ${nullableValue(complement)}`
+          : sql.empty;
+      const updateNeighborhood =
+        neighborhood !== undefined
+          ? sql`NEIGHBORHOOD = ${nullableValue(neighborhood)}`
+          : sql.empty;
+      const updateCity =
+        city !== undefined ? sql`CITY_ID = ${nullableValue(city)}` : sql.empty;
 
       const updateStatements = sql.join(
         ", ",
